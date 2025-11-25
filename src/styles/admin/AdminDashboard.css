@@ -1,0 +1,43 @@
+.admin-main {
+  margin-left: 220px;   /* same as sidebar width */
+  padding: 40px;
+}
+
+.admin-layout {
+  display: flex;
+  background: #0b0b0d;
+  min-height: 100vh;
+}
+
+.admin-content {
+  margin-left: 240px;
+  padding: 40px;
+  width: 100%;
+  color: white;
+}
+
+.admin-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.admin-card {
+  background: #141416;
+  padding: 25px;
+  border-radius: 14px;
+  border: 1px solid #1f1f1f;
+  box-shadow: 0 0 10px rgba(166,75,244,0.15);
+  transition: 0.3s ease;
+}
+
+.admin-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 20px rgba(166,75,244,0.3);
+}

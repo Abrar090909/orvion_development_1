@@ -14,6 +14,13 @@ function Login() {
 
   const [loading, setLoading] = useState(false);
 
+  // ADMIN EMAILS (only these will be routed to admin panel)
+  const adminEmails = [
+    "myselfabrar.23@gmail.com",
+    "myselfabrar23@gmail.com",
+    "youradmin@gmail.com",
+  ];
+
   const handleChange = (e) => {
     setCredentials({ ...credentials, [e.target.name]: e.target.value });
   };
@@ -30,7 +37,13 @@ function Login() {
       );
 
       alert("Logged in successfully!");
-      navigate("/dashboard");
+
+      // CHECK IF ADMIN
+      if (adminEmails.includes(credentials.email.trim().toLowerCase())) {
+        navigate("/admin/dashboard");
+      } else {
+        navigate("/dashboard");
+      }
     } catch (err) {
       alert(err.message);
     }

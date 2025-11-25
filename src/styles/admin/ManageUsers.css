@@ -1,0 +1,110 @@
+.admin-manage-users {
+  padding: 40px;
+  color: white;
+}
+
+.page-title {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  font-weight: 700;
+}
+
+/* ---------- MAIN USERS TABLE ---------- */
+
+.table-wrapper {
+  background: #131316;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #222;
+  margin-bottom: 40px;
+}
+
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.users-table thead {
+  background: #1d1d21;
+  border-bottom: 1px solid #333;
+}
+
+.users-table th {
+  padding: 14px 10px;
+  text-align: left;
+  color: #cfcfcf;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+}
+
+.users-table td {
+  padding: 14px 10px;
+  border-bottom: 1px solid #222;
+  font-size: 0.95rem;
+}
+
+.users-table tbody tr:hover {
+  background: #1a1a1e;
+}
+
+.role {
+  color: #d8aaff;
+  font-weight: 600;
+}
+
+.status {
+  color: #4df59b;
+  font-weight: 600;
+}
+
+/* ---------- LABELING TEAM BLOCK ---------- */
+
+.admin-section {
+  margin-top: 40px;
+}
+
+.subheading {
+  font-size: 1.4rem;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.admin-team-table {
+  border: 1px solid #222;
+  border-radius: 12px;
+  background: #131316;
+  padding: 20px;
+}
+
+.team-header,
+.team-row {
+  display: grid;
+  grid-template-columns: 1.2fr 0.6fr 0.8fr 0.7fr;
+  padding: 14px 10px;
+}
+
+.team-header {
+  background: #1d1d21;
+  border-bottom: 1px solid #333;
+  color: #cfcfcf;
+  font-weight: 600;
+}
+
+.team-row {
+  border-bottom: 1px solid #222;
+}
+
+.team-row:hover {
+  background: #1a1a1e;
+}
+
+.assign-link {
+  color: #82b1ff;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.assign-link:hover {
+  text-decoration: underline;
+}

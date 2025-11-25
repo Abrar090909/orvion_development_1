@@ -1,0 +1,18 @@
+.admin-project-list {
+  margin-top: 20px;
+}
+
+.admin-project-card {
+  background: #141416;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #1f1f1f;
+  color: white;
+  transition: 0.3s ease;
+}
+
+.admin-project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 15px rgba(166,75,244,0.35);
+}

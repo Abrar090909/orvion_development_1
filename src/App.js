@@ -8,6 +8,9 @@ import MyProjects from "./pages/MyProjects";
 import Profile from "./pages/Profile";
 import Notifications from "./pages/Notifications";
 import Payments from "./pages/Payments";
+import AdminDashboard from "./pages/admin/AdminDashboard";
+import ManageUsers from "./pages/admin/ManageUsers";
+import ManageProjects from "./pages/admin/ManageProjects";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 
@@ -19,6 +22,9 @@ function App() {
         <Route path="/" element={<Landing />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
+        <Route path="/admin/dashboard" element={<AdminDashboard />} />
+        <Route path="/admin/users" element={<ManageUsers />} />
+        <Route path="/admin/projects" element={<ManageProjects />} />
 
         {/* PROTECTED */}
         <Route
