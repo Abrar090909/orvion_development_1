@@ -10,12 +10,7 @@ export default function QuickActions() {
     {
       label: "Browse Available Projects",
       icon: <FaFolderOpen />,
-      onClick: () => navigate("/projects"),
-    },
-    {
-      label: "Submit Project Delivery",
-      icon: <FaUpload />,
-      onClick: () => navigate("/my-projects"),
+      onClick: () => navigate("/available-projects"),
     },
     {
       label: "View Payment History",

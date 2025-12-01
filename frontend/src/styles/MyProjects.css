@@ -1,8 +1,8 @@
 /* Scoped to only My Projects page */
 .my-projects-page {
   display: flex;
-  background-color: #0b0b0d;
-  color: #fff;
+  background-color: #F5F7FA;
+  color: var(--text-main);
   min-height: 100vh;
 }
 
@@ -26,25 +26,27 @@
 }
 
 .my-projects-page .stat-card {
-  background: #141416;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border-radius: 16px;
   padding: 20px;
   flex: 1;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: 0 0 10px rgba(166, 75, 244, 0.15);
-  border: 1px solid #1f1f1f;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   transition: 0.3s ease;
 }
 
 .my-projects-page .stat-card:hover {
-  box-shadow: 0 0 20px rgba(166, 75, 244, 0.4);
+  box-shadow: 0 12px 36px rgba(255, 107, 53, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
   transform: translateY(-4px);
 }
 
 .my-projects-page .stat-info h4 {
-  color: #bbb;
+  color: var(--text-muted);
   font-size: 1rem;
   margin-bottom: 6px;
 }
@@ -52,7 +54,7 @@
 .my-projects-page .stat-info .value {
   font-size: 2rem;
   font-weight: 700;
-  color: #a64bf4;
+  color: var(--accent-primary);
 }
 
 .my-projects-page .stat-icon {
@@ -63,7 +65,7 @@
 
 .my-projects-page .stat-icon.clock {
   background: rgba(166, 75, 244, 0.1);
-  color: #a64bf4;
+  color: var(--accent-primary);
 }
 
 .my-projects-page .stat-icon.check {
@@ -88,17 +90,17 @@
   padding: 12px;
   border-radius: 10px;
   border: none;
-  background: #1a1a1a;
-  color: #aaa;
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--text-muted);
   cursor: pointer;
   font-weight: 500;
   transition: all 0.3s ease;
 }
 
 .my-projects-page .tab-btn.active {
-  background: linear-gradient(90deg, #a64bf4, #8434e9);
-  color: #fff;
-  box-shadow: 0 0 10px rgba(166, 75, 244, 0.4);
+  background: var(--accent-gradient);
+  color: var(--text-main);
+  box-shadow: 0 0 20px rgba(255, 107, 53, 0.4);
 }
 
 /* === Project Cards === */
@@ -109,17 +111,20 @@
 }
 
 .my-projects-page .project-card {
-  background: #141416;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border-radius: 16px;
   padding: 22px;
-  box-shadow: 0 0 8px rgba(166, 75, 244, 0.1);
-  border: 1px solid #1f1f1f;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   transition: all 0.3s ease;
 }
 
 .my-projects-page .project-card:hover {
-  box-shadow: 0 0 20px rgba(166, 75, 244, 0.4);
+  box-shadow: 0 12px 36px rgba(255, 107, 53, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
   transform: translateY(-4px);
+  border-color: rgba(255, 107, 53, 0.15);
 }
 
 .my-projects-page .project-header {
@@ -136,8 +141,9 @@
 }
 
 .my-projects-page .status.in-progress {
-  background: rgba(166, 75, 244, 0.15);
-  color: #a64bf4;
+  background: rgba(255, 27, 107, 0.1);
+  color: var(--accent-primary);
+  border: 1px solid rgba(255, 27, 107, 0.2);
 }
 
 .my-projects-page .status.completed {
@@ -146,12 +152,12 @@
 }
 
 .my-projects-page .company {
-  color: #aaa;
+  color: var(--text-muted);
   font-size: 0.9rem;
 }
 
 .my-projects-page .desc {
-  color: #ccc;
+  color: var(--text-muted);
   margin: 10px 0;
   font-size: 0.9rem;
 }
@@ -161,13 +167,13 @@
   flex-wrap: wrap;
   gap: 20px;
   font-size: 0.85rem;
-  color: #aaa;
+  color: var(--text-muted);
   margin-top: 10px;
 }
 
 .my-projects-page .details svg {
   margin-right: 6px;
-  color: #a64bf4;
+  color: var(--accent-primary);
 }
 
 .my-projects-page .progress-container {
@@ -180,11 +186,11 @@
   align-items: center;
   margin-bottom: 6px;
   font-size: 0.9rem;
-  color: #ccc;
+  color: var(--text-muted);
 }
 
 .my-projects-page .progress-bar {
-  background: #1a1a1a;
+  background: rgba(255, 255, 255, 0.6);
   height: 12px;
   border-radius: 8px;
   overflow: hidden;
@@ -193,15 +199,16 @@
 }
 
 .my-projects-page .progress-fill {
-  background: linear-gradient(90deg, #a64bf4, #8434e9);
+  background: var(--accent-gradient);
   height: 100%;
   border-radius: 8px;
   transition: width 0.4s ease;
+  box-shadow: 0 0 10px rgba(255, 107, 53, 0.4);
 }
 
 .my-projects-page .progress-value {
   font-size: 0.85rem;
-  color: #aaa;
+  color: var(--text-muted);
   text-align: right;
   margin-top: 4px;
 }
@@ -224,19 +231,20 @@
 }
 
 .my-projects-page .view-btn {
-  background: #1a1a1a;
-  color: #fff;
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--text-main);
 }
 
 .my-projects-page .submit-btn {
-  background: linear-gradient(90deg, #a64bf4, #8434e9);
+  background: var(--accent-gradient);
   color: white;
+  box-shadow: 0 0 20px rgba(255, 107, 53, 0.3);
 }
 
 .my-projects-page .submit-btn:hover,
 .my-projects-page .view-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 0 8px rgba(166, 75, 244, 0.4);
+  box-shadow: 0 0 30px rgba(255, 107, 53, 0.5);
 }
 
 /* === Animation === */
@@ -245,11 +253,13 @@
     opacity: 0;
     transform: translateY(10px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
+
 .my-projects-page .progress-container {
   margin-top: 24px;
 }
@@ -258,13 +268,13 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  color: #ccc;
+  color: var(--text-muted);
   font-size: 0.9rem;
   margin-bottom: 8px;
 }
 
 .my-projects-page .progress-bar {
-  background: #1a1a1a;
+  background: rgba(255, 255, 255, 0.6);
   height: 12px;
   border-radius: 6px;
   overflow: hidden;
@@ -272,20 +282,20 @@
 }
 
 .my-projects-page .progress-fill {
-  background: linear-gradient(90deg, #a64bf4, #8434e9);
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
   height: 100%;
   border-radius: 6px;
   transition: width 0.4s ease;
 }
 
 .my-projects-page .progress-value {
-  color: #aaa;
+  color: var(--text-muted);
   font-size: 0.85rem;
 }
 
 .mp-container {
   padding: 40px;
-  color: #fff;
+  color: var(--text-main);
   text-align: center;
 }
 

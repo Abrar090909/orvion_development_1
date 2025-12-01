@@ -2,17 +2,16 @@ import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FiEye, FiEyeOff } from "react-icons/fi";
 import "../styles/Signup.css";
-
-import { auth, db } from "../firebase";
-import { createUserWithEmailAndPassword } from "firebase/auth";
-import { doc, setDoc } from "firebase/firestore";
+import { useAuth } from "../context/AuthContext";
 
 function Signup() {
   const navigate = useNavigate();
+  const { signup } = useAuth();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     password: "",
+    role: "freelancer", // default to freelancer
   });
 
   const [loading, setLoading] = useState(false);
@@ -38,29 +37,14 @@ function Signup() {
     setPasswordError("");
 
     try {
-      // ---------- AUTH ----------
-      const userCred = await createUserWithEmailAndPassword(
-        auth,
-        formData.email,
-        formData.password
-      );
+      const data = await signup(formData.name, formData.email, formData.password, formData.role);
 
-      // Auth created
-
-      // ---------- FIRESTORE ----------
-      await setDoc(doc(db, "users", userCred.user.uid), {
-        name: formData.name,
-        email: formData.email,
-        createdAt: new Date(),
-        role: "vendor",
-        earnings: 0,
-      });
-
-      // Firestore saved
-
-      // ---------- SUCCESS ----------
-      alert("Account created successfully!");
-      navigate("/login");
+      if (data.user) {
+        alert("Account created successfully!");
+        navigate("/login");
+      } else {
+        alert(data.msg || "Failed to create account");
+      }
     } catch (err) {
       alert(err.message);
     }
@@ -114,8 +98,34 @@ function Signup() {
           </div>
           {passwordError && <p id="passwordHelp" className="field-error">{passwordError}</p>}
 
+          <div className="role-selection">
+            <label className="role-label">Select Your Role:</label>
+            <div className="role-options">
+              <label className="role-option">
+                <input
+                  type="radio"
+                  name="role"
+                  value="freelancer"
+                  checked={formData.role === "freelancer"}
+                  onChange={handleChange}
+                />
+                Partner
+              </label>
+              <label className="role-option">
+                <input
+                  type="radio"
+                  name="role"
+                  value="admin"
+                  checked={formData.role === "admin"}
+                  onChange={handleChange}
+                />
+                Client
+              </label>
+            </div>
+          </div>
+
           <button type="submit" className="auth-btn" disabled={loading}>
-            {loading ? "Creating..." : "Sign Up"}
+            {loading ? <div className="loading-spinner"></div> : "Sign Up"}
           </button>
         </form>
 

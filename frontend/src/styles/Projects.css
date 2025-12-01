@@ -1,0 +1,70 @@
+.projects-page {
+    display: flex;
+    min-height: 100vh;
+    background: var(--bg-primary);
+}
+
+.projects-container {
+    flex: 1;
+    padding: 2rem;
+    margin-left: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.redirect-section {
+    text-align: center;
+    max-width: 600px;
+    padding: 4rem 2rem;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+}
+
+.page-title {
+    font-size: 2.5rem;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.page-subtitle {
+    color: var(--text-secondary);
+    margin-bottom: 3rem;
+    font-size: 1.1rem;
+}
+
+.redirect-button {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    background: var(--accent-primary);
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.redirect-button:hover {
+    background: var(--accent-secondary);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
+}
+
+@media (max-width: 768px) {
+    .projects-container {
+        margin-left: 0;
+        padding: 1rem;
+    }
+
+    .redirect-section {
+        padding: 2rem 1.5rem;
+    }
+
+    .page-title {
+        font-size: 2rem;
+    }
+}

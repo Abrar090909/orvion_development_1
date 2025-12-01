@@ -1,12 +1,14 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "../styles/Landing.css";
+import heroImage from "../assets/hero-full.png";
 
 // ================= HOOK OUTSIDE COMPONENT =================
-function useCountFlicker(finalValue, duration = 1200) {
+function useCountFlicker(finalValue, duration = 1200, startAnimation = false) {
   const [value, setValue] = useState(0);
 
   useEffect(() => {
+    if (!startAnimation) return;
     let start = 0;
     let startTime = performance.now();
 
@@ -25,7 +27,7 @@ function useCountFlicker(finalValue, duration = 1200) {
     }
 
     requestAnimationFrame(animate);
-  }, [finalValue, duration]);
+  }, [finalValue, duration, startAnimation]);
 
   return value;
 }
@@ -35,11 +37,12 @@ function useCountFlicker(finalValue, duration = 1200) {
 function Landing() {
   const [navOpen, setNavOpen] = useState(false);
   const [active, setActive] = useState("home");
+  const [statsVisible, setStatsVisible] = useState(false);
 
   // animated values
-  const projCount = useCountFlicker(20000);
-  const vendorCount = useCountFlicker(8000);
-  const payoutCount = useCountFlicker(85000000);
+  const projCount = useCountFlicker(20000, 1200, statsVisible);
+  const vendorCount = useCountFlicker(8000, 1200, statsVisible);
+  const payoutCount = useCountFlicker(85000000, 1200, statsVisible);
 
   // testimonials
   const testimonials = [
@@ -85,13 +88,61 @@ function Landing() {
     setNavOpen(false);
   };
 
+  // STATS OBSERVER
+  useEffect(() => {
+    const statsSection = document.getElementById("stats");
+    if (!statsSection) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setStatsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.3 }
+    );
+
+    observer.observe(statsSection);
+    return () => observer.disconnect();
+  }, []);
+
+  // ANIMATION OBSERVER
+  useEffect(() => {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+        }
+      });
+    }, { threshold: 0.15 });
+
+    const elements = document.querySelectorAll('.reveal');
+    elements.forEach((n) => io.observe(n));
+
+    return () => io.disconnect();
+  }, []);
+
+  // Real Dummy Projects Data
+  const dummyProjects = [
+    { title: "AI Content Moderation", tags: "Trust & Safety • Remote", price: "₹12,000", days: "3" },
+    { title: "E-commerce Product Tagging", tags: "Data Entry • Flexible", price: "₹5,000", days: "2" },
+    { title: "Voice Recording for AI", tags: "Audio Collection • 1hr", price: "₹8,500", days: "1" },
+    { title: "Medical Image Annotation", tags: "Healthcare AI • Expert", price: "₹15,000", days: "5" },
+    { title: "Sentiment Analysis Dataset", tags: "Text Processing • Bulk", price: "₹9,000", days: "4" },
+    { title: "Video Transcription", tags: "Media Services • English", price: "₹6,500", days: "2" },
+  ];
+
   return (
     <div className="landing-root">
 
       {/* HEADER */}
       <header className={`landing-header ${navOpen ? "open" : ""}`}>
         <div className="landing-nav-inner">
-          <div className="landing-brand">Orvion</div>
+          <div className="landing-brand" onClick={scrollTo("home")}>
+            <img src="/orvion-logo.png" alt="Orvion" className="landing-logo-img" />
+            <span>Orvion</span>
+          </div>
 
           <nav className={`landing-nav-links ${navOpen ? "show" : ""}`}>
             <a href="#home" className={active === "home" ? "active" : ""} onClick={scrollTo("home")}>Home</a>
@@ -104,7 +155,6 @@ function Landing() {
           </nav>
 
           <div className="landing-nav-cta">
-            <button className="landing-btn-ghost">See Demo</button>
             <Link to="/login" className="landing-link-signin">Sign in</Link>
             <Link to="/signup" className="landing-btn-gradient">Get started</Link>
 
@@ -113,139 +163,114 @@ function Landing() {
             </button>
           </div>
         </div>
-      </header>
+      </header >
 
       <main>
         {/* HERO */}
-        <section id="home" data-section="home" className="landing-hero">
-          <div className="landing-hero-left">
-            <h1 className="landing-hero-title">Ready to Work Without Waiting?</h1>
+        <section
+          id="home"
+          data-section="home"
+          className="landing-hero"
+          style={{
+            backgroundImage: `url(${heroImage})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center bottom',
+            backgroundRepeat: 'no-repeat'
+          }}
+        >
+          <div className="landing-hero-content reveal">
+            <h1 className="landing-hero-title">
+              <span className="blur-text" style={{ animationDelay: '0s' }}>Ready</span>{' '}
+              <span className="blur-text" style={{ animationDelay: '0.2s' }}>to</span>{' '}
+              <span className="blur-text highlight-text-blue" style={{ animationDelay: '0.4s' }}>Work</span>{' '}
+              <span className="blur-text highlight-text-black" style={{ animationDelay: '0.6s' }}>Without</span>{' '}
+              <span className="blur-text highlight-text-blue" style={{ animationDelay: '0.8s' }}>Waiting</span>
+            </h1>
             <p className="landing-hero-sub">Join Orvion and experience the future of freelancing — fast, direct, and effortless.</p>
 
             <div className="landing-hero-actions">
               <a href="/signup" className="landing-btn-gradient">Get Started — It's Free</a>
-              <button className="landing-btn-outline" onClick={scrollTo("features")}>See Demo</button>
             </div>
 
             <ul className="landing-hero-feats">
-              <li>No upfront fees</li>
+              <li style={{ justifyContent: 'center' }}>No upfront fees</li>
               <li>Weekly payouts</li>
               <li>24/7 support</li>
             </ul>
-          </div>
-
-          <div className="landing-hero-right">
-            <div className="landing-hero-image-wrap" aria-hidden>
-              <img
-                src="https://custom-images.strikinglycdn.com/res/hrscywv4p/image/upload/c_limit,fl_lossy,h_9000,w_1200,f_auto,q_auto/22673086/384090_848491.png"
-                alt="The future of your industry"
-                className="landing-hero-image"
-              />
-              <div className="landing-badge landing-orange">Instant Work</div>
-              <div className="landing-badge landing-blue">24/7 Support</div>
-              <div className="landing-badge landing-green">Weekly Payouts</div>
-            </div>
           </div>
         </section>
 
         {/* FEATURES */}
         <section id="features" data-section="features" className="landing-features">
-          <h2>Everything you need to succeed</h2>
-          <p className="landing-subtitle">Powerful features designed to help vendors and freelancers manage work efficiently</p>
+          <h2 className="reveal">Everything you need to succeed</h2>
+          <p className="landing-subtitle reveal">Powerful features designed to help vendors and freelancers manage work efficiently</p>
 
           <div className="landing-feature-grid">
-            <article className="landing-feature-card float">
-              <div className="landing-icon landing-square-orange">⚡</div>
-              <h3>Instant Work</h3>
-              <p>Auto-matched projects delivered to you the moment they post.</p>
-            </article>
-
-            <article className="landing-feature-card float">
-              <div className="landing-icon landing-square-blue">🎧</div>
-              <h3>24/7 Help</h3>
-              <p>Live support and a vendor success team available around the clock.</p>
-            </article>
-
-            <article className="landing-feature-card float">
-              <div className="landing-icon landing-square-green">💵</div>
-              <h3>Weekly Payments</h3>
-              <p>Get paid fast by default — secure and transparent.</p>
-            </article>
+            {[
+              { icon: "⚡", title: "Instant Work", desc: "Auto-matched projects delivered to you the moment they post." },
+              { icon: "🎧", title: "24/7 Help", desc: "Live support and a vendor success team available around the clock." },
+              { icon: "💵", title: "Weekly Payments", desc: "Get paid fast by default — secure and transparent." }
+            ].map((feat, i) => (
+              <article key={i} className="landing-feature-card reveal">
+                <div className="landing-icon">{feat.icon}</div>
+                <h3>{feat.title}</h3>
+                <p>{feat.desc}</p>
+              </article>
+            ))}
           </div>
         </section>
 
         {/* HOW IT WORKS */}
         <section id="how" data-section="how" className="landing-how">
-          <h2>How It Works</h2>
-          <p className="landing-subtitle">Streamline Your AI Journey</p>
+          <h2 className="reveal">How It Works</h2>
+          <p className="landing-subtitle reveal">Streamline Your AI Journey</p>
 
           <div className="landing-how-steps">
-            <div className="landing-step float-slow">
-              <div className="landing-num">1</div>
-              <h4>Sign Up</h4>
-              <p>Create your free Orvion vendor account in minutes.</p>
-            </div>
-
-            <div className="landing-step float-slow">
-              <div className="landing-num">2</div>
-              <h4>Grab Projects</h4>
-              <p>Browse a live marketplace — no proposals, no waiting.</p>
-            </div>
-
-            <div className="landing-step float-slow">
-              <div className="landing-num">3</div>
-              <h4>Start Earning</h4>
-              <p>Claim a project, deliver quality work, and get paid.</p>
-            </div>
-          </div>
-        </section>
-
-        {/* PROJECT IMAGE */}
-        <section id="projects" data-section="projects" className="landing-projects-hero">
-          <div className="landing-projects-banner">
-            <img
-              src="https://custom-images.strikinglycdn.com/res/hrscywv4p/image/upload/c_limit,fl_lossy,h_9000,w_1200,f_auto,q_auto/22673086/662793_11806.png"
-              alt="Projects showcase"
-            />
+            {[
+              { num: "1", title: "Sign Up", desc: "Create your free Orvion vendor account in minutes." },
+              { num: "2", title: "Grab Projects", desc: "Browse a live marketplace — no proposals, no waiting." },
+              { num: "3", title: "Start Earning", desc: "Claim a project, deliver quality work, and get paid." }
+            ].map((step, i) => (
+              <div key={i} className="landing-step reveal">
+                <div className="landing-num">{step.num}</div>
+                <h4>{step.title}</h4>
+                <p>{step.desc}</p>
+              </div>
+            ))}
           </div>
         </section>
 
         {/* STATS */}
+        {/* STATS */}
         <section id="stats" data-section="stats" className="landing-stats">
           <div className="landing-stats-row">
-
-            <div className="landing-stat-card float-small">
-              <div className="landing-stat-num">{projCount.toLocaleString()}+</div>
-              <div className="landing-stat-label">Projects Posted</div>
-            </div>
-
-            <div className="landing-stat-card float-small">
-              <div className="landing-stat-num">{vendorCount.toLocaleString()}+</div>
-              <div className="landing-stat-label">Active Vendors</div>
-            </div>
-
-            <div className="landing-stat-card float-small">
-              <div className="landing-stat-num">₹{(payoutCount / 10000000).toFixed(1)} Cr</div>
-              <div className="landing-stat-label">Weekly Payouts</div>
-            </div>
-
+            {[
+              { val: `${projCount.toLocaleString()}+`, label: "Projects Posted" },
+              { val: `${vendorCount.toLocaleString()}+`, label: "Active Vendors" },
+              { val: `₹${(payoutCount / 10000000).toFixed(1)} Cr`, label: "Weekly Payouts" }
+            ].map((stat, i) => (
+              <div key={i} className="landing-stat-card reveal">
+                <div className="landing-stat-num">{stat.val}</div>
+                <div className="landing-stat-label">{stat.label}</div>
+              </div>
+            ))}
           </div>
         </section>
 
-        {/* ================== FIXED PROJECT GRID ================== */}
-        <section className="landing-project-grid">
+        {/* PROJECTS GRID */}
+        <section className="landing-project-grid" id="projects" data-section="projects">
           <div className="landing-project-grid-container">
-            <h2 className="landing-project-grid-heading">Browse Available Projects</h2>
+            <h2 className="landing-project-grid-heading reveal">Browse Available Projects</h2>
 
             <div className="landing-project-grid-row">
-              {[1, 2, 3, 4, 5, 6].map((i) => (
-                <div className="landing-project-card landing-float" key={i}>
-                  <h4>Project title sample #{i}</h4>
-                  <p className="landing-muted">Short description and tags — UI/UX, Figma, React</p>
+              {dummyProjects.map((proj, i) => (
+                <div className="landing-project-card reveal" key={i}>
+                  <h4>{proj.title}</h4>
+                  <p style={{ fontSize: "0.9rem", color: "var(--text-tertiary)" }}>{proj.tags}</p>
 
                   <div className="landing-card-meta">
-                    <div>₹{(i * 10 + 5) * 1000}</div>
-                    <div>{i + 1} days</div>
+                    <div>{proj.price}</div>
+                    <div>{proj.days} days</div>
                   </div>
 
                   <Link to="/login" className="landing-btn-card">Grab Project</Link>
@@ -253,90 +278,67 @@ function Landing() {
               ))}
             </div>
 
-            <div className="landing-more-projects">
+            <div className="landing-more-projects reveal">
               <Link to="/login" className="landing-btn-more">View all projects</Link>
             </div>
           </div>
         </section>
 
-
         {/* TESTIMONIALS */}
         <section id="testimonials" data-section="testimonials" className="landing-testimonials">
-          <h2>Loved by vendors worldwide</h2>
-          <p className="landing-subtitle">Join thousands of freelancers who trust Orvion</p>
+          <h2 className="reveal">Loved by vendors worldwide</h2>
+          <p className="landing-subtitle reveal">Join thousands of freelancers who trust Orvion</p>
 
-          <div className="landing-testimonial-box">
+          <div className="landing-testimonial-box reveal">
             <div className="landing-quote-mark">❝</div>
             <div className="landing-stars">{"★".repeat(testimonials[current].rating)}</div>
-            <p className="landing-review-text">{testimonials[current].text}</p>
+            <p>{testimonials[current].text}</p>
           </div>
         </section>
-        {/* PRICING (replaced with condensed long plans) */}
-        <section id="pricing" data-section="pricing" className="pricing anim">
-          <h2>Simple, transparent pricing</h2>
-          <p className="subtitle">Choose the plan that works best for you. No hidden fees.</p>
+
+        {/* PRICING */}
+        <section id="pricing" data-section="pricing" className="pricing">
+          <h2 className="reveal">Simple, transparent pricing</h2>
+          <p className="landing-subtitle reveal">Choose the plan that works best for you. No hidden fees.</p>
 
           <div className="pricing-row">
-            <div className="price-card float">
-              <div className="price-top">Basic</div>
-              <div className="price large">₹499</div>
-              <div className="price-sub">per month</div>
-              <ul className="plan-bullets">
-                <li>Up to 5 team members</li>
-                <li>Up to 50 projects / month</li>
-                <li>Weekly payout cycle</li>
-                <li>Instant project access</li>
-              </ul>
-              <button className="btn-gradient">Select</button>
-            </div>
-
-            <div className="price-card recommended float">
-              <div className="price-top">Standard</div>
-              <div className="price large">₹999</div>
-              <div className="price-sub">per month</div>
-              <ul className="plan-bullets">
-                <li>Up to 100 team members</li>
-                <li>Up to 150 projects / month</li>
-                <li>Priority project access & faster payouts</li>
-                <li>Weekly analytics report</li>
-              </ul>
-              <button className="btn-gradient">Select</button>
-            </div>
-
-            <div className="price-card float">
-              <div className="price-top">Pro</div>
-              <div className="price large">₹1,499</div>
-              <div className="price-sub">per month</div>
-              <ul className="plan-bullets">
-                <li>Unlimited team members & projects</li>
-                <li>API access for automation</li>
-                <li>VIP support and account manager</li>
-                <li>Custom payout cycles & white-label options</li>
-              </ul>
-              <button className="btn-gradient">Contact sales</button>
-            </div>
+            {[
+              { name: "Basic", price: "₹499", feats: ["Up to 5 team members", "Up to 50 projects / month", "Weekly payout cycle", "Instant project access"] },
+              { name: "Standard", price: "₹999", feats: ["Up to 100 team members", "Up to 150 projects / month", "Priority project access", "Weekly analytics report"], rec: true },
+              { name: "Pro", price: "₹1,499", feats: ["Unlimited team members", "API access for automation", "VIP support", "Custom payout cycles"] }
+            ].map((plan, i) => (
+              <div key={i} className={`price-card reveal ${plan.rec ? "recommended" : ""}`}>
+                <div className="price-top">{plan.name}</div>
+                <div className="price large">{plan.price}</div>
+                <div className="price-sub">per month</div>
+                <ul className="plan-bullets">
+                  {plan.feats.map((f, j) => (
+                    <li key={j}>{f}</li>
+                  ))}
+                </ul>
+                <button className="btn-gradient">Select</button>
+              </div>
+            ))}
           </div>
         </section>
 
         {/* FAQ */}
         <section id="faq" data-section="faq" className="landing-faq">
-          <h2>Frequently asked questions</h2>
+          <h2 className="reveal" style={{ textAlign: "center", marginBottom: "40px" }}>Frequently asked questions</h2>
 
-          <div className="landing-faq-grid">
-            <details>
-              <summary>How fast can I get my first project?</summary>
-              <p>Depends on availability and profile match, but many vendors get a job within days.</p>
-            </details>
-
-            <details>
-              <summary>When do I get paid?</summary>
-              <p>Weekly payouts by default — transparent and fast.</p>
-            </details>
-
-            <details>
-              <summary>How does escrow work?</summary>
-              <p>Escrow holds funds until delivery is approved, protecting both sides.</p>
-            </details>
+          <div className="landing-faq-grid reveal">
+            {[
+              { q: "How fast can I get my first project?", a: "Depends on availability and profile match, but many vendors get a job within days." },
+              { q: "When do I get paid?", a: "Weekly payouts by default — transparent and fast." },
+              { q: "How does escrow work?", a: "Escrow holds funds until delivery is approved, protecting both sides." },
+              { q: "Can I work on multiple projects simultaneously?", a: "Absolutely! You can take on as many projects as you can handle, provided you meet the deadlines." },
+              { q: "Do I need specific software to work?", a: "Most projects are browser-based, but some specialized tasks might require specific software which will be listed in the project details." }
+            ].map((item, i) => (
+              <details key={i}>
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
           </div>
         </section>
       </main>
@@ -345,12 +347,11 @@ function Landing() {
       <footer className="landing-footer">
         <div className="landing-footer-inner">
           <div className="landing-footer-left">
-            <div className="landing-brand-footer">Orvion</div>
-
-            <p className="landing-muted">
-              The all-in-one platform for vendors and freelancers to find work, get paid, and grow their business.
-            </p>
-
+            <div className="landing-brand" style={{ marginBottom: "24px" }}>
+              <img src="/orvion-logo.png" alt="Orvion" className="landing-logo-img" />
+              <span>Orvion</span>
+            </div>
+            <p>The all-in-one platform for vendors and freelancers to find work, get paid, and grow their business.</p>
             <div className="landing-subscribe">
               <input type="email" placeholder="Enter your email" />
               <button className="landing-btn-sub">Subscribe</button>
@@ -358,45 +359,28 @@ function Landing() {
           </div>
 
           <div className="landing-footer-cols">
-
-            <div className="landing-col">
-              <h5>Product</h5>
-              <a href="#features" onClick={scrollTo("features")}>Features</a>
-              <a href="#pricing" onClick={scrollTo("pricing")}>Pricing</a>
-              <a href="#projects" onClick={scrollTo("projects")}>Projects</a>
-              <a href="#faq" onClick={scrollTo("faq")}>FAQ</a>
-            </div>
-
-            <div className="landing-col">
-              <h5>Company</h5>
-              <a href="#home" onClick={scrollTo("home")}>About</a>
-              <a href="#testimonials" onClick={scrollTo("testimonials")}>Reviews</a>
-              <a href="/careers">Careers</a>
-            </div>
-
-            <div className="landing-col">
-              <h5>Resources</h5>
-              <a href="/help">Help Center</a>
-              <a href="/guides">Guides</a>
-            </div>
-
-            <div className="landing-col">
-              <h5>Legal</h5>
-              <a href="/privacy">Privacy</a>
-              <a href="/terms">Terms</a>
-            </div>
-
+            {[
+              { title: "Product", links: ["Features", "Pricing", "Projects", "FAQ"] },
+              { title: "Company", links: ["About", "Reviews", "Careers"] },
+              { title: "Resources", links: ["Help Center", "Guides"] },
+              { title: "Legal", links: ["Privacy", "Terms"] }
+            ].map((col, i) => (
+              <div key={i} className="landing-col">
+                <h5>{col.title}</h5>
+                {col.links.map((l, j) => (
+                  <a key={j} href="/">{l}</a>
+                ))}
+              </div>
+            ))}
           </div>
         </div>
 
         <div className="landing-footer-bottom">
           <p>© 2025 Orvion. All rights reserved. &nbsp; support@orvion.io</p>
-
           <div className="landing-socials">
-            <span className="landing-social">f</span>
-            <span className="landing-social">t</span>
-            <span className="landing-social">in</span>
-            <span className="landing-social">ig</span>
+            <a href="https://www.linkedin.com/company/nextgenaipage/posts/?feedView=all" target="_blank" rel="noopener noreferrer" className="landing-social">
+              in
+            </a>
           </div>
         </div>
       </footer>

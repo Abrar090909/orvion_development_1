@@ -1,31 +1,28 @@
 import React from "react";
 import Sidebar from "../components/Sidebar";
-import DashboardNavbar from "../components/DashboardNavbar";
-import "../styles/AvailableProjects.css";
+import "../styles/Projects.css";
 
-export default function AvailableProjects() {
+function AvailableProjects() {
   return (
-    <div className="dashboard-layout">
+    <div className="projects-page">
       <Sidebar />
-      <div className="dashboard-main">
-        <DashboardNavbar />
-        <div className="dashboard-content">
-          <div className="ap-container">
-            <h1>Available Projects</h1>
+      <div className="projects-container">
+        <div className="redirect-section">
+          <h2 className="page-title">Available Projects</h2>
+          <p className="page-subtitle">Browse all open projects on our main platform</p>
 
-            <p>You will be redirected to our official project portal.</p>
-
-            <a
-              href="https://www.nextgenaiinx.com/open-project-s"
-              target="_blank"
-              rel="noreferrer"
-              className="ap-btn"
-            >
-              Open Available Projects
-            </a>
-          </div>
+          <a
+            href="https://www.nextgenaiinx.com/open-project-s"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="redirect-button"
+          >
+            View All Open Projects →
+          </a>
         </div>
       </div>
     </div>
   );
 }
+
+export default AvailableProjects;

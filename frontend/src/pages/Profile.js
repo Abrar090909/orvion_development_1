@@ -1,35 +1,137 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { auth, db } from "../firebase";
+import { doc, getDoc } from "firebase/firestore";
+import userService from "../services/userService";
 import Sidebar from "../components/Sidebar";
 import "../styles/Profile.css";
 import {
   FaUser,
   FaBriefcase,
   FaIdCard,
-  FaLock,
-  FaUpload,
-  FaCheckCircle,
   FaExclamationTriangle,
-  FaCalendarAlt,
+  FaEdit,
+  FaSave,
 } from "react-icons/fa";
 
 function Profile() {
   const [activeTab, setActiveTab] = useState("personal");
+  const [profileData, setProfileData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    location: "",
+    companyName: "",
+    website: "",
+    skills: []
+  });
+  const [loading, setLoading] = useState(true);
+  const [isEditing, setIsEditing] = useState(false);
+  const [saveMessage, setSaveMessage] = useState("");
+
+  useEffect(() => {
+    const fetchProfile = async () => {
+      if (!auth.currentUser) {
+        setLoading(false);
+        return;
+      }
+
+      try {
+        const userDoc = await getDoc(doc(db, "users", auth.currentUser.uid));
+        if (userDoc.exists()) {
+          const userData = userDoc.data();
+          setProfileData({
+            name: userData.name || "",
+            email: userData.email || "",
+            phone: userData.phone || "",
+            location: userData.location || "",
+            companyName: userData.companyName || "",
+            website: userData.website || "",
+            skills: userData.skills || []
+          });
+        }
+      } catch (error) {
+        console.error("Error fetching profile:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchProfile();
+  }, []);
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setProfileData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  const handleSkillsChange = (e) => {
+    const skillsArray = e.target.value.split(',').map(s => s.trim()).filter(s => s);
+    setProfileData(prev => ({
+      ...prev,
+      skills: skillsArray
+    }));
+  };
+
+  const handleSave = async () => {
+    if (!auth.currentUser) return;
+
+    try {
+      await userService.updateUserProfile(auth.currentUser.uid, {
+        name: profileData.name,
+        phone: profileData.phone,
+        location: profileData.location,
+        companyName: profileData.companyName,
+        website: profileData.website,
+        skills: profileData.skills
+      });
+
+      setSaveMessage("Profile updated successfully!");
+      setIsEditing(false);
+      setTimeout(() => setSaveMessage(""), 3000);
+    } catch (error) {
+      console.error("Error saving profile:", error);
+      setSaveMessage("Error saving profile. Please try again.");
+      setTimeout(() => setSaveMessage(""), 3000);
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="profile-page">
+        <Sidebar />
+        <div className="profile-container">
+          <p>Loading...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="profile-page">
       <Sidebar />
 
       <div className="profile-container">
-        <h2 className="page-title">Profile</h2>
-
-        <div className="license-alert">
-          <FaExclamationTriangle className="alert-icon" />
-          <div>
-            <h4>License Renewal Required</h4>
-            <p>Your vendor license expires in 15 days (2024-10-15). Renew now to continue receiving projects.</p>
-          </div>
-          <button className="renew-btn">Renew License</button>
+        <div className="profile-header">
+          <h2 className="page-title">Profile</h2>
+          {!isEditing ? (
+            <button className="edit-btn" onClick={() => setIsEditing(true)}>
+              <FaEdit /> Edit Profile
+            </button>
+          ) : (
+            <button className="save-btn" onClick={handleSave}>
+              <FaSave /> Save Changes
+            </button>
+          )}
         </div>
+
+        {saveMessage && (
+          <div className={`save-message ${saveMessage.includes('Error') ? 'error' : 'success'}`}>
+            {saveMessage}
+          </div>
+        )}
 
         {/* Tabs */}
         <div className="tabs">
@@ -61,29 +163,45 @@ function Profile() {
               <p>Update your personal details and contact information</p>
 
               <div className="profile-section">
-                <div className="photo-upload">
-                  <div className="photo-placeholder">JD</div>
-                  <button className="upload-btn">
-                    <FaUpload /> Upload Photo
-                  </button>
-                </div>
-
                 <div className="info-grid">
                   <div>
                     <label>Full Name</label>
-                    <input type="text" placeholder="John Doe" disabled />
+                    <input
+                      type="text"
+                      name="name"
+                      value={profileData.name}
+                      onChange={handleInputChange}
+                      disabled={!isEditing}
+                    />
                   </div>
                   <div>
                     <label>Email Address</label>
-                    <input type="text" placeholder="john.doe@example.com" disabled />
+                    <input
+                      type="text"
+                      value={profileData.email}
+                      disabled
+                      title="Email cannot be changed"
+                    />
                   </div>
                   <div>
                     <label>Phone Number</label>
-                    <input type="text" placeholder="+1 234 567 890" disabled />
+                    <input
+                      type="text"
+                      name="phone"
+                      value={profileData.phone}
+                      onChange={handleInputChange}
+                      disabled={!isEditing}
+                    />
                   </div>
                   <div>
                     <label>Location</label>
-                    <input type="text" placeholder="New York, USA" disabled />
+                    <input
+                      type="text"
+                      name="location"
+                      value={profileData.location}
+                      onChange={handleInputChange}
+                      disabled={!isEditing}
+                    />
                   </div>
                 </div>
               </div>
@@ -98,87 +216,60 @@ function Profile() {
               <div className="info-grid">
                 <div>
                   <label>Company Name</label>
-                  <input type="text" placeholder="Freelance Design Studio" disabled />
+                  <input
+                    type="text"
+                    name="companyName"
+                    value={profileData.companyName}
+                    onChange={handleInputChange}
+                    disabled={!isEditing}
+                  />
                 </div>
                 <div>
-                  <label>Website</label>
-                  <input type="text" placeholder="https://johndoe.design" disabled />
+                  <label>Website (Optional)</label>
+                  <input
+                    type="text"
+                    name="website"
+                    value={profileData.website}
+                    onChange={handleInputChange}
+                    disabled={!isEditing}
+                    placeholder="https://yourwebsite.com"
+                  />
                 </div>
               </div>
 
               <h4 className="sub-heading">Skills & Expertise</h4>
-              <div className="skills">
-                <span>UI/UX Design</span>
-                <span>React</span>
-                <span>Node.js</span>
-                <span>Figma</span>
-                <span>Adobe Creative Suite</span>
-              </div>
-
-              <div className="stats">
-                <div className="stat-item">
-                  ⭐ <strong>4.9</strong>
-                  <p>Average Rating</p>
+              {isEditing ? (
+                <div>
+                  <input
+                    type="text"
+                    placeholder="Enter skills separated by commas (e.g., React, Node.js, Firebase)"
+                    value={profileData.skills.join(', ')}
+                    onChange={handleSkillsChange}
+                    className="skills-input"
+                  />
                 </div>
-                <div className="stat-item">
-                  <strong>24</strong>
-                  <p>Projects Completed</p>
+              ) : (
+                <div className="skills">
+                  {profileData.skills.length > 0 ? (
+                    profileData.skills.map((skill, idx) => (
+                      <span key={idx}>{skill}</span>
+                    ))
+                  ) : (
+                    <span>No skills listed</span>
+                  )}
                 </div>
-                <div className="stat-item">
-                  <strong>96%</strong>
-                  <p>Success Rate</p>
-                </div>
-              </div>
+              )}
             </div>
           )}
 
           {activeTab === "license" && (
             <div className="tab-panel">
-              <h3>Vendor License</h3>
-              <p>Your current license status and KYC verification</p>
-
-              <div className="license-card">
-                <div className="license-status">
-                  <h4>License Status</h4>
-                  <span className="active-status">
-                    <FaCheckCircle /> Active
-                  </span>
-                </div>
-
-                <div className="license-info">
-                  <p><strong>License Type:</strong> Professional Vendor License</p>
-                  <p><strong>License Number:</strong> VL-2024-JD-001</p>
-                  <p><strong>Issue Date:</strong> 2024-01-15</p>
-                  <p><strong>Expiry Date:</strong> <span className="warning">2024-10-15</span></p>
-                </div>
-
-                <div className="renew-section">
-                  <p><FaCalendarAlt /> Time until renewal: <strong>15 days</strong></p>
-                  <div className="progress-bar">
-                    <div className="progress-fill" style={{ width: "85%" }}></div>
-                  </div>
-                  <button className="renew-btn-full">
-                    <FaIdCard /> Renew License
-                  </button>
-                </div>
-              </div>
-
-              <div className="kyc-section">
-                <h4>KYC Documents</h4>
-                <div className="kyc-grid">
-                  <div className="kyc-item">
-                    <FaIdCard /> Government ID <span className="verified">Verified</span>
-                  </div>
-                  <div className="kyc-item">
-                    <FaBriefcase /> Business Registration <span className="verified">Verified</span>
-                  </div>
-                  <div className="kyc-item">
-                    <FaLock /> Tax Information <span className="verified">Verified</span>
-                  </div>
-                </div>
-                <button className="upload-docs">
-                  <FaUpload /> Upload Additional Documents
-                </button>
+              <h3>License & KYC</h3>
+              <div className="coming-soon-section">
+                <FaExclamationTriangle className="coming-soon-icon" />
+                <h4>Coming Soon</h4>
+                <p>License and KYC verification features will be available soon.</p>
+                <p>You'll be able to upload and manage your vendor license and KYC documents here.</p>
               </div>
             </div>
           )}

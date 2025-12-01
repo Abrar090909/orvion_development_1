@@ -31,7 +31,7 @@
   padding: 12px 20px;
   border: none;
   border-radius: 10px;
-  background: linear-gradient(90deg, #a64bf4, #8434e9);
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
   color: white;
   font-size: 1rem;
   cursor: pointer;

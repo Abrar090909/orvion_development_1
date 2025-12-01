@@ -1,7 +1,7 @@
 .page-container {
   display: flex;
-  background-color: #0b0b0d;
-  color: #fff;
+  background-color: #F5F7FA;
+  color: var(--text-main);
   min-height: 100vh;
 }
 
@@ -26,8 +26,8 @@
 .search-bar,
 .filter-dropdown {
   background-color: #151515;
-  border: 1px solid #2a2a2a;
-  color: #fff;
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
   padding: 10px 15px;
   border-radius: 8px;
   outline: none;
@@ -41,17 +41,20 @@
 }
 
 .project-card {
-  background: #141416;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border-radius: 16px;
   padding: 20px;
-  box-shadow: 0 0 10px rgba(166, 75, 244, 0.15);
-  border: 1px solid #1f1f1f;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   transition: all 0.3s ease;
 }
 
 .project-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 0 25px rgba(166, 75, 244, 0.4);
+  box-shadow: 0 12px 36px rgba(255, 107, 53, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 107, 53, 0.2);
 }
 
 .urgent-badge {
@@ -64,12 +67,12 @@
 }
 
 .company {
-  color: #aaa;
+  color: var(--text-muted);
   font-size: 0.9rem;
 }
 
 .desc {
-  color: #ccc;
+  color: var(--text-muted);
   margin: 10px 0 12px;
   font-size: 0.9rem;
 }
@@ -82,11 +85,12 @@
 }
 
 .tag {
-  background: rgba(166, 75, 244, 0.15);
-  color: #a64bf4;
+  background: rgba(255, 27, 107, 0.1);
+  color: var(--accent-primary);
   padding: 5px 10px;
   border-radius: 6px;
   font-size: 12px;
+  border: 1px solid rgba(255, 27, 107, 0.2);
 }
 
 .info {
@@ -103,25 +107,27 @@
 }
 
 .deadline {
-  color: #aaa;
+  color: var(--text-muted);
 }
 
 .grab-btn {
   width: 100%;
-  background: linear-gradient(90deg, #a64bf4, #8434e9);
+  background: var(--accent-gradient);
   color: white;
   border: none;
   padding: 10px;
   font-weight: 600;
-  border-radius: 10px;
+  border-radius: 12px;
   margin-top: 16px;
   transition: all 0.3s ease;
   cursor: pointer;
+  box-shadow: 0 0 20px rgba(255, 107, 53, 0.3);
 }
 
 .grab-btn:hover {
-  background: linear-gradient(90deg, #b469ff, #9e53f3);
-  box-shadow: 0 0 12px rgba(166, 75, 244, 0.5);
+  background: var(--accent-gradient-hover);
+  box-shadow: 0 0 30px rgba(255, 107, 53, 0.5);
+  transform: translateY(-2px);
 }
 
 @keyframes fadeIn {
@@ -129,14 +135,16 @@
     opacity: 0;
     transform: translateY(10px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
+
 .ap-container {
   padding: 40px;
-  color: #fff;
+  color: var(--text-main);
   text-align: center;
 }
 

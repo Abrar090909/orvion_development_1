@@ -1,29 +1,189 @@
 /* --- GLOBAL THEME (Universal across site) --- */
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+/* Apple San Francisco Font Stack */
+
+:root {
+  --bg-color: #F5F7FA;
+  --bg-secondary: #FFFFFF;
+  --surface-color: rgba(255, 255, 255, 0.8);
+  --surface-hover: rgba(255, 255, 255, 0.95);
+  --border-color: rgba(0, 0, 0, 0.08);
+
+  /* Text Colors - Dark for Light Theme */
+  --text-main: #1A1A1A;
+  --text-muted: #666666;
+  --text-secondary: #999999;
+
+  /* Blue Accent (VendorHub Style) */
+  --accent-primary: #5B8DEF;
+  --accent-secondary: #4F7CFF;
+  --accent-tertiary: #3D6FE8;
+  --accent-gradient: linear-gradient(135deg, #5B8DEF 0%, #4F7CFF 50%, #3D6FE8 100%);
+  --accent-gradient-hover: linear-gradient(135deg, #6B9DFF 0%, #5F8CFF 50%, #4D7FF8 100%);
+
+  /* Status Colors */
+  --danger: #ef4444;
+  --success: #22c55e;
+  --warning: #fbbf24;
+  --info: #3b82f6;
+
+  /* Glass Morphism - Light Theme */
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(0, 0, 0, 0.1);
+  --glass-blur: blur(10px);
+
+  /* Shadows & Depth - Light Theme */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+  --shadow-glow: 0 0 20px rgba(91, 141, 239, 0.2);
+  --shadow-glow-strong: 0 0 30px rgba(91, 141, 239, 0.3);
+
+  /* Border Radius */
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+
+  /* Transitions */
+  --transition-fast: all 0.2s ease;
+  --transition-normal: all 0.3s ease;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
 
 * {
   box-sizing: border-box;
-  font-family: "Inter", sans-serif !important;
-}
-
-
-body {
-  font-family: 'Poppins', sans-serif;
-  background-color: #000;
-  color: #fff;
-  overflow-x: hidden;
 }
 
 a {
-  color: #a64bf4;
+  color: var(--text-main);
   text-decoration: none;
-  transition: 0.3s;
+  transition: var(--transition-fast);
+  opacity: 0.9;
 }
 
 a:hover {
-  text-shadow: 0 0 8px #a64bf4;
+  opacity: 1;
+  text-decoration: none;
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+/* Modern Scrollbar - Light Theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+
+/* --- GLOBAL THEME (Universal across site) --- */
+/* Apple San Francisco Font Stack */
+
+:root {
+  --bg-color: #F5F7FA;
+  --bg-secondary: #FFFFFF;
+  --surface-color: rgba(255, 255, 255, 0.8);
+  --surface-hover: rgba(255, 255, 255, 0.95);
+  --border-color: rgba(0, 0, 0, 0.08);
+
+  /* Text Colors - Dark for Light Theme */
+  --text-main: #1A1A1A;
+  --text-muted: #666666;
+  --text-secondary: #999999;
+
+  /* Blue Accent (VendorHub Style) */
+  --accent-primary: #5B8DEF;
+  --accent-secondary: #4F7CFF;
+  --accent-tertiary: #3D6FE8;
+  --accent-gradient: linear-gradient(135deg, #5B8DEF 0%, #4F7CFF 50%, #3D6FE8 100%);
+  --accent-gradient-hover: linear-gradient(135deg, #6B9DFF 0%, #5F8CFF 50%, #4D7FF8 100%);
+
+  /* Status Colors */
+  --danger: #ef4444;
+  --success: #22c55e;
+  --warning: #fbbf24;
+  --info: #3b82f6;
+
+  /* Glass Morphism - Light Theme */
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(0, 0, 0, 0.1);
+  --glass-blur: blur(10px);
+
+  /* Shadows & Depth - Light Theme */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+  --shadow-glow: 0 0 20px rgba(91, 141, 239, 0.2);
+  --shadow-glow-strong: 0 0 30px rgba(91, 141, 239, 0.3);
+
+  /* Border Radius */
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+
+  /* Transitions */
+  --transition-fast: all 0.2s ease;
+  --transition-normal: all 0.3s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: var(--text-main);
+  text-decoration: none;
+  transition: var(--transition-fast);
+  opacity: 0.9;
+}
+
+a:hover {
+  opacity: 1;
+  text-decoration: none;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Modern Scrollbar - Light Theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 4px;
+  transition: var(--transition-fast);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* Loading Spinner */
+.loading-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: #ffffff;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }

@@ -1,9 +1,16 @@
 :root {
-  --primary-bg: #000000;
-  --secondary-bg: #111111;
-  --accent: #a64bf4;
-  --text-light: #ffffff;
-  --text-muted: #b3b3b3;
-  --card-bg: #1a1a1a;
-  --border-color: #2a2a2a;
+  /* Legacy variable support - maps to new theme */
+  --primary-bg: #0D0D0D;
+  --secondary-bg: #0F0F0F;
+  --accent: #FF1B6B;
+  --text-light: #E8E8E8;
+  --text-muted: #999999;
+  --card-bg: rgba(20, 20, 22, 0.6);
+  --border-color: rgba(255, 255, 255, 0.08);
+
+  /* Additional theme variables */
+  --bg-primary: #0D0D0D;
+  --bg-secondary: #0F0F0F;
+  --text-primary: #E8E8E8;
+  --text-secondary: #999999;
 }
