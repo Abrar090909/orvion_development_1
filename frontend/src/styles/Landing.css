@@ -138,22 +138,19 @@
   left: 50%;
   transform: translateX(-50%);
   width: 90%;
-  /* Occupy more width */
   max-width: 1100px;
-  /* Cap width for large screens */
   height: 56px;
-  /* Thinner height */
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   z-index: 1000;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 100px;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
   display: flex;
   align-items: center;
   transition: all 0.3s ease;
   padding: 0 12px;
-  /* Adjusted padding */
 }
 
 .landing-nav-inner {
@@ -173,19 +170,16 @@
   color: var(--text-primary);
   cursor: pointer;
   white-space: nowrap;
-  /* Prevent brand wrapping */
 }
 
 .landing-logo-img {
   height: 24px;
-  /* Slightly smaller logo for thinner bar */
   width: auto;
 }
 
 .landing-nav-links {
   display: flex;
   gap: 24px;
-  /* Slightly tighter gap */
   align-items: center;
 }
 
@@ -195,7 +189,6 @@
   color: var(--text-secondary);
   position: relative;
   white-space: nowrap;
-  /* CRITICAL: Prevent text wrapping */
 }
 
 .landing-nav-links a:hover,
@@ -208,7 +201,6 @@
   align-items: center;
   gap: 12px;
   white-space: nowrap;
-  /* CRITICAL: Prevent buttons wrapping */
 }
 
 /* Buttons */
@@ -216,7 +208,6 @@
   background: var(--accent-blue);
   color: #fff;
   padding: 8px 20px;
-  /* Smaller padding for thinner bar */
   border-radius: 100px;
   font-weight: 500;
   font-size: 0.9rem;
@@ -229,6 +220,25 @@
   transform: translateY(-2px) scale(1.05);
   box-shadow: 0 6px 20px rgba(26, 115, 232, 0.4);
   background: var(--accent-hover);
+}
+
+.landing-burger {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.landing-burger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background-color: var(--text-primary);
+  border-radius: 2px;
+  transition: all 0.3s ease;
 }
 
 /* ================= HERO SECTION ================= */

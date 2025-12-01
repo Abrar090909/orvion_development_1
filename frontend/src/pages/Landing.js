@@ -162,7 +162,7 @@ function Landing() {
               <span></span><span></span><span></span>
             </button>
           </div>
-        </div>
+        </div >
       </header >
 
       <main>
@@ -385,7 +385,7 @@ function Landing() {
         </div>
       </footer>
 
-    </div>
+    </div >
   );
 }
 
