@@ -31,29 +31,6 @@
   margin: 0;
 }
 
-.edit-btn,
-.save-btn {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: linear-gradient(135deg, #5B8DEF 0%, #4F7CFF 100%);
-  color: #FFFFFF;
-  border: none;
-  border-radius: 10px;
-  padding: 10px 20px;
-  cursor: pointer;
-  font-weight: 600;
-  font-size: 14px;
-  transition: 0.2s;
-  box-shadow: 0 4px 12px rgba(91, 141, 239, 0.25);
-}
-
-.edit-btn:hover,
-.save-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(91, 141, 239, 0.35);
-}
-
 /* ========== TABS ========== */
 .tabs {
   display: flex;
@@ -163,6 +140,72 @@ textarea:focus {
 
 .info-grid input::placeholder {
   color: #9CA3AF;
+}
+
+/* ========== NEW PROFILE ACTION BUTTON ========== */
+.profile-actions {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 24px;
+}
+
+.profile-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 24px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  min-width: 160px;
+}
+
+.profile-action-btn.edit {
+  background: #F3F4F6;
+  color: #374151;
+  border: 1px solid #E5E7EB;
+}
+
+.profile-action-btn.edit:hover {
+  background: #E5E7EB;
+  color: #1A1A1A;
+}
+
+.profile-action-btn.submit {
+  background: linear-gradient(135deg, #5B8DEF 0%, #4F7CFF 100%);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(91, 141, 239, 0.25);
+}
+
+.profile-action-btn.submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(91, 141, 239, 0.35);
+}
+
+.profile-action-btn.submit.success {
+  background: #10B981;
+  /* Green for success */
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+  cursor: default;
+  transform: none;
+}
+
+.profile-action-btn:disabled {
+  opacity: 0.8;
+  cursor: not-allowed;
+}
+
+.loading-spinner-small {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: #ffffff;
+  animation: spin 0.8s linear infinite;
 }
 
 /* ========== PHOTO UPLOAD ========== */

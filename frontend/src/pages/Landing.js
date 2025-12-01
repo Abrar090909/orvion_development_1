@@ -193,7 +193,7 @@ function Landing() {
             </div>
 
             <ul className="landing-hero-feats">
-              <li style={{ justifyContent: 'center' }}>No upfront fees</li>
+              <li style={{ justifyContent: 'center' }}>Instant work</li>
               <li>Weekly payouts</li>
               <li>24/7 support</li>
             </ul>

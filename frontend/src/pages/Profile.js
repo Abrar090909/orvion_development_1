@@ -11,6 +11,7 @@ import {
   FaExclamationTriangle,
   FaEdit,
   FaSave,
+  FaCheck,
 } from "react-icons/fa";
 
 function Profile() {
@@ -26,6 +27,8 @@ function Profile() {
   });
   const [loading, setLoading] = useState(true);
   const [isEditing, setIsEditing] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
   const [saveMessage, setSaveMessage] = useState("");
 
   useEffect(() => {
@@ -78,6 +81,7 @@ function Profile() {
   const handleSave = async () => {
     if (!auth.currentUser) return;
 
+    setIsSaving(true);
     try {
       await userService.updateUserProfile(auth.currentUser.uid, {
         name: profileData.name,
@@ -88,11 +92,18 @@ function Profile() {
         skills: profileData.skills
       });
 
+      setIsSaving(false);
+      setIsSuccess(true);
       setSaveMessage("Profile updated successfully!");
       setIsEditing(false);
-      setTimeout(() => setSaveMessage(""), 3000);
+
+      setTimeout(() => {
+        setIsSuccess(false);
+        setSaveMessage("");
+      }, 3000);
     } catch (error) {
       console.error("Error saving profile:", error);
+      setIsSaving(false);
       setSaveMessage("Error saving profile. Please try again.");
       setTimeout(() => setSaveMessage(""), 3000);
     }
@@ -116,15 +127,6 @@ function Profile() {
       <div className="profile-container">
         <div className="profile-header">
           <h2 className="page-title">Profile</h2>
-          {!isEditing ? (
-            <button className="edit-btn" onClick={() => setIsEditing(true)}>
-              <FaEdit /> Edit Profile
-            </button>
-          ) : (
-            <button className="save-btn" onClick={handleSave}>
-              <FaSave /> Save Changes
-            </button>
-          )}
         </div>
 
         {saveMessage && (
@@ -205,6 +207,33 @@ function Profile() {
                   </div>
                 </div>
               </div>
+
+
+              <div className="profile-actions">
+                {!isEditing ? (
+                  <button className="profile-action-btn edit" onClick={() => setIsEditing(true)}>
+                    <FaEdit /> Edit Profile
+                  </button>
+                ) : (
+                  <button
+                    className={`profile-action-btn submit ${isSuccess ? 'success' : ''}`}
+                    onClick={handleSave}
+                    disabled={isSaving || isSuccess}
+                  >
+                    {isSaving ? (
+                      <div className="loading-spinner-small"></div>
+                    ) : isSuccess ? (
+                      <>
+                        <FaCheck /> Submitted Successfully
+                      </>
+                    ) : (
+                      <>
+                        Submit
+                      </>
+                    )}
+                  </button>
+                )}
+              </div>
             </div>
           )}
 
@@ -275,7 +304,7 @@ function Profile() {
           )}
         </div>
       </div>
-    </div>
+    </div >
   );
 }
 

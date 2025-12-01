@@ -136,26 +136,7 @@ function Payments() {
               <FaHourglassHalf /> Payment Cycle: Every Thursday
             </div>
 
-            <button
-              className="btn-invoice disabled"
-              title="Coming Soon"
-              style={{
-                background: 'var(--bg-secondary)',
-                color: 'var(--text-muted)',
-                border: '1px solid var(--border-color)',
-                padding: '0.75rem 1.5rem',
-                borderRadius: '8px',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.5rem',
-                cursor: 'not-allowed',
-                fontSize: '0.9rem',
-                fontWeight: '600',
-                opacity: 0.7
-              }}
-            >
-              <FaLock size={12} /> Generate Invoice
-            </button>
+           
           </div>
         </div>
 
