@@ -77,7 +77,7 @@ const getMe = async () => {
 
   const userDoc = await getDoc(doc(db, "users", user.uid));
   if (userDoc.exists()) {
-    return { ...user, ...userDoc.data() };
+    return { uid: user.uid, ...user, ...userDoc.data() };
   }
   return user;
 }

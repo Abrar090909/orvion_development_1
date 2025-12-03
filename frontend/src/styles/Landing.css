@@ -1,8 +1,8 @@
 /* ================= ROOT VARIABLES (Google AI Light Style) ================= */
 :root {
   /* Core Colors */
-  --bg-body: #ffffff;
-  --bg-surface: #f8f9fa;
+  --bg-body: #F6F6F6;
+  --bg-surface: #ffffff;
   --bg-surface-hover: #ffffff;
 
   /* Text Colors */
@@ -365,7 +365,6 @@
 
 /* ================= HOW IT WORKS ================= */
 .landing-how {
-  background: var(--bg-surface);
   padding: 100px 24px;
   text-align: center;
 }
@@ -414,7 +413,6 @@
   padding: 60px 24px;
   border-top: 1px solid var(--border-subtle);
   border-bottom: 1px solid var(--border-subtle);
-  background: #fff;
 }
 
 .landing-stats-row {
@@ -527,36 +525,104 @@
   border-color: var(--accent-blue);
 }
 
-/* ================= TESTIMONIALS ================= */
+/* ================= TESTIMONIALS (INFINITE SCROLL) ================= */
 .landing-testimonials {
-  padding: 100px 24px;
-  background: var(--bg-surface);
+  padding: 100px 0;
   text-align: center;
+  overflow: hidden;
 }
 
-.landing-testimonial-box {
-  max-width: 800px;
-  margin: 0 auto;
-  font-size: 1.5rem;
-  line-height: 1.6;
-  font-style: italic;
+.landing-testimonials-scroll {
+  width: 100%;
+  overflow: hidden;
+  margin-top: 60px;
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.landing-testimonials-track {
+  display: flex;
+  gap: 24px;
+  width: max-content;
+  animation: scroll 40s linear infinite;
+  padding: 20px 0;
+}
+
+.landing-testimonials-track:hover {
+  animation-play-state: paused;
+}
+
+.landing-testimonial-card {
+  min-width: 320px;
+  max-width: 320px;
   background: #fff;
-  padding: 40px;
-  border-radius: var(--radius-lg);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+  padding: 24px;
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--border-subtle);
+  text-align: left;
+  transition: transform 0.2s;
+  user-select: none;
 }
 
-.landing-quote-mark {
-  font-size: 4rem;
-  color: var(--text-tertiary);
-  opacity: 0.2;
-  line-height: 1;
+.landing-testimonial-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.landing-test-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.landing-test-avatar {
+  width: 40px;
+  height: 40px;
+  background: var(--gradient-primary);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.landing-test-name {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+}
+
+.landing-test-role {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.landing-test-text {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 16px;
+  font-style: italic;
 }
 
 .landing-stars {
   color: #fbbc04;
   margin: 20px 0;
   font-size: 1.2rem;
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
 /* ================= PRICING ================= */
@@ -698,7 +764,7 @@
 
 /* ================= FOOTER ================= */
 .landing-footer {
-  background: #f1f3f4;
+  background: var(--bg-body);
   padding: 80px 24px 40px;
   border-top: 1px solid var(--border-subtle);
 }

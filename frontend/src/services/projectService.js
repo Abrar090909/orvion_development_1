@@ -11,6 +11,7 @@ const fetchAllProjects = async () => {
 };
 
 const fetchMyProjects = async (userId) => {
+  // Fetch projects assigned specifically to the user
   const q = query(collection(db, "projects"), where("assignedTo", "==", userId));
   const querySnapshot = await getDocs(q);
   const projects = [];
@@ -21,15 +22,30 @@ const fetchMyProjects = async (userId) => {
 };
 
 const fetchAvailableProjects = async () => {
-  const q = query(
+  // 1. Fetch Open projects (unassigned)
+  const q1 = query(
     collection(db, "projects"),
     where("status", "==", "Open"),
     where("assignedTo", "==", null)
   );
-  const querySnapshot = await getDocs(q);
+  const querySnapshot1 = await getDocs(q1);
+
+  // 2. Fetch projects assigned to 'ALL' (Marketplace items)
+  const q2 = query(
+    collection(db, "projects"),
+    where("assignedTo", "==", "ALL")
+  );
+  const querySnapshot2 = await getDocs(q2);
+
   const projects = [];
-  querySnapshot.forEach((doc) => {
+  querySnapshot1.forEach((doc) => {
     projects.push({ _id: doc.id, ...doc.data() });
+  });
+  querySnapshot2.forEach((doc) => {
+    // Avoid duplicates if any
+    if (!projects.some(p => p._id === doc.id)) {
+      projects.push({ _id: doc.id, ...doc.data() });
+    }
   });
   return projects;
 };
@@ -77,6 +93,52 @@ const deleteProject = async (projectId) => {
   return { message: "Project deleted" };
 };
 
+const requestProject = async (projectId, userId, userName) => {
+  const requestRef = await addDoc(collection(db, "project_requests"), {
+    projectId,
+    userId,
+    userName,
+    status: 'pending',
+    requestedAt: new Date().toISOString()
+  });
+  return { id: requestRef.id };
+};
+
+const fetchUserRequests = async (userId) => {
+  const q = query(collection(db, "project_requests"), where("userId", "==", userId));
+  const querySnapshot = await getDocs(q);
+  const requests = [];
+  querySnapshot.forEach((doc) => {
+    requests.push({ _id: doc.id, ...doc.data() });
+  });
+  return requests;
+};
+
+const fetchProjectRequests = async (projectId) => {
+  const q = query(collection(db, "project_requests"), where("projectId", "==", projectId));
+  const querySnapshot = await getDocs(q);
+  const requests = [];
+  querySnapshot.forEach((doc) => {
+    requests.push({ _id: doc.id, ...doc.data() });
+  });
+  return requests;
+};
+
+const fetchAllRequests = async () => {
+  const querySnapshot = await getDocs(collection(db, "project_requests"));
+  const requests = [];
+  querySnapshot.forEach((doc) => {
+    requests.push({ _id: doc.id, ...doc.data() });
+  });
+  return requests;
+};
+
+const updateRequestStatus = async (requestId, status) => {
+  const requestRef = doc(db, "project_requests", requestId);
+  await updateDoc(requestRef, { status });
+  return { message: "Request status updated" };
+};
+
 const projectService = {
   fetchAllProjects,
   fetchMyProjects,
@@ -86,6 +148,11 @@ const projectService = {
   assignFreelancer,
   updateProjectStatus,
   deleteProject,
+  requestProject,
+  fetchUserRequests,
+  fetchProjectRequests,
+  fetchAllRequests,
+  updateRequestStatus
 };
 
 export default projectService;

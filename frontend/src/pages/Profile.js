@@ -12,7 +12,10 @@ import {
   FaEdit,
   FaSave,
   FaCheck,
+  FaCopy,
 } from "react-icons/fa";
+import ScratchCard from "../components/ScratchCard";
+import airtmLogo from "../assets/airtm-logo.png";
 
 function Profile() {
   const [activeTab, setActiveTab] = useState("personal");
@@ -23,13 +26,18 @@ function Profile() {
     location: "",
     companyName: "",
     website: "",
-    skills: []
+    skills: [],
+    licenseKey: "",
+    licenseExpiry: "",
+    airtmId: "",
+    upiId: ""
   });
   const [loading, setLoading] = useState(true);
   const [isEditing, setIsEditing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [saveMessage, setSaveMessage] = useState("");
+  const [isLicenseRevealed, setIsLicenseRevealed] = useState(false);
 
   useEffect(() => {
     const fetchProfile = async () => {
@@ -49,7 +57,11 @@ function Profile() {
             location: userData.location || "",
             companyName: userData.companyName || "",
             website: userData.website || "",
-            skills: userData.skills || []
+            skills: userData.skills || [],
+            licenseKey: userData.licenseKey || "",
+            licenseExpiry: userData.licenseExpiry || "",
+            airtmId: userData.airtmId || "",
+            upiId: userData.upiId || ""
           });
         }
       } catch (error) {
@@ -105,6 +117,32 @@ function Profile() {
       console.error("Error saving profile:", error);
       setIsSaving(false);
       setSaveMessage("Error saving profile. Please try again.");
+      setTimeout(() => setSaveMessage(""), 3000);
+    }
+  };
+
+  const handleSaveKYC = async () => {
+    if (!auth.currentUser) return;
+
+    setIsSaving(true);
+    try {
+      await userService.updateUserProfile(auth.currentUser.uid, {
+        airtmId: profileData.airtmId,
+        upiId: profileData.upiId
+      });
+
+      setIsSaving(false);
+      setIsSuccess(true);
+      setSaveMessage("KYC details updated successfully!");
+
+      setTimeout(() => {
+        setIsSuccess(false);
+        setSaveMessage("");
+      }, 3000);
+    } catch (error) {
+      console.error("Error saving KYC:", error);
+      setIsSaving(false);
+      setSaveMessage("Error saving KYC details.");
       setTimeout(() => setSaveMessage(""), 3000);
     }
   };
@@ -293,18 +331,181 @@ function Profile() {
 
           {activeTab === "license" && (
             <div className="tab-panel">
-              <h3>License & KYC</h3>
-              <div className="coming-soon-section">
-                <FaExclamationTriangle className="coming-soon-icon" />
-                <h4>Coming Soon</h4>
-                <p>License and KYC verification features will be available soon.</p>
-                <p>You'll be able to upload and manage your vendor license and KYC documents here.</p>
+              <h3>License Information</h3>
+              <p>View your current subscription license details</p>
+
+              <div className="license-card" style={{
+                background: 'linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%)',
+                color: 'white',
+                padding: '2rem',
+                borderRadius: '12px',
+                marginTop: '1.5rem',
+                boxShadow: '0 4px 20px rgba(26, 115, 232, 0.3)'
+              }}>
+                <div style={{ marginBottom: '1.5rem' }}>
+                  <label style={{ display: 'block', opacity: 0.8, fontSize: '0.9rem', marginBottom: '0.5rem', textTransform: 'uppercase', letterSpacing: '1px' }}>LICENSE KEY</label>
+                  <div className="license-key-display" style={{
+                    display: 'inline-block',
+                    minWidth: '300px',
+                    textAlign: 'center',
+                    position: 'relative'
+                  }}>
+                    <ScratchCard width={300} height={80} onReveal={() => setIsLicenseRevealed(true)}>
+                      <div style={{
+                        fontSize: '1.8rem',
+                        fontWeight: 'bold',
+                        letterSpacing: '2px',
+                        fontFamily: 'SF Mono, monospace',
+                        background: 'rgba(255, 255, 255, 0.15)',
+                        padding: '1rem',
+                        borderRadius: '8px',
+                        border: '1px solid rgba(255, 255, 255, 0.3)',
+                        textShadow: '0 2px 4px rgba(0,0,0,0.1)',
+                        width: '100%',
+                        color: '#fff',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: '1rem'
+                      }}>
+                        {profileData.licenseKey || "NO ACTIVE LICENSE"}
+                        {isLicenseRevealed && profileData.licenseKey && (
+                          <FaCopy
+                            style={{ cursor: 'pointer', fontSize: '1.2rem', opacity: 0.8 }}
+                            title="Copy License Key"
+                            onClick={() => {
+                              navigator.clipboard.writeText(profileData.licenseKey);
+                              alert("License key copied!");
+                            }}
+                          />
+                        )}
+                      </div>
+                    </ScratchCard>
+                  </div>
+                </div>
+
+                <div>
+                  <label style={{ display: 'block', opacity: 0.8, fontSize: '0.9rem', marginBottom: '0.5rem' }}>EXPIRY DATE</label>
+                  <div style={{ fontSize: '1.2rem', fontWeight: '500' }}>
+                    {profileData.licenseExpiry ? new Date(profileData.licenseExpiry).toLocaleDateString(undefined, {
+                      year: 'numeric', month: 'long', day: 'numeric'
+                    }) : "N/A"}
+                  </div>
+
+                  <div style={{ display: 'flex', gap: '1rem', marginTop: '1.5rem' }}>
+                    <button
+                      onClick={() => window.open('https://pages.razorpay.com/stores/st_RbNq9z8lf79jWw', '_blank')}
+                      className="license-btn-renew"
+                    >
+                      Renew License
+                    </button>
+                    <button
+                      onClick={() => window.open('https://pages.razorpay.com/stores/st_RbNq9z8lf79jWw', '_blank')}
+                      className="license-btn-upgrade"
+                    >
+                      Upgrade Subscription
+                    </button>
+                  </div>
+
+
+                  {profileData.licenseExpiry && (
+                    <div style={{ marginTop: '1.5rem', textAlign: 'center', background: 'rgba(255,255,255,0.1)', padding: '1rem', borderRadius: '8px' }}>
+                      <span style={{ fontSize: '0.9rem', opacity: 0.9 }}>Days Remaining</span>
+                      <div style={{ fontSize: '2rem', fontWeight: 'bold' }}>
+                        {Math.max(0, Math.ceil((new Date(profileData.licenseExpiry) - new Date()) / (1000 * 60 * 60 * 24)))} Days
+                      </div>
+                    </div>
+                  )}
+
+                  {profileData.licenseExpiry && new Date(profileData.licenseExpiry) < new Date() && (
+                    <div style={{
+                      marginTop: '1.5rem',
+                      background: 'rgba(255,0,0,0.2)',
+                      padding: '0.8rem',
+                      borderRadius: '8px',
+                      border: '1px solid rgba(255,255,255,0.3)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '0.5rem'
+                    }}>
+                      <FaExclamationTriangle /> License Expired. Please renew to access projects.
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <div className="kyc-section" style={{ marginTop: '3rem', borderTop: '1px solid #eee', paddingTop: '2rem' }}>
+                <h3>KYC Information</h3>
+                <p>Please provide your payment details for payouts.</p>
+
+                <div className="kyc-grid" style={{ display: 'grid', gap: '1.5rem', marginTop: '1.5rem' }}>
+
+                  {/* Airtm Section */}
+                  <div className="kyc-item" style={{ background: '#fff', padding: '1.5rem', borderRadius: '12px', border: '1px solid #e0e0e0', display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
+                    <div style={{ width: '60px', height: '60px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#f9f9f9', borderRadius: '50%' }}>
+                      <img
+                        src={airtmLogo}
+                        alt="Airtm"
+                        style={{ width: '40px' }}
+                      />
+                    </div>
+                    <div style={{ flex: 1 }}>
+                      <label style={{ display: 'block', fontWeight: '600', marginBottom: '0.5rem', color: '#003087' }}>Airtm Email</label>
+                      <input
+                        type="email"
+                        name="airtmId"
+                        value={profileData.airtmId}
+                        onChange={handleInputChange}
+                        placeholder="Enter your Airtm email"
+                        style={{ width: '100%', padding: '0.8rem', borderRadius: '6px', border: '1px solid #ccc' }}
+                      />
+                    </div>
+                  </div>
+
+
+
+                  <div style={{ textAlign: 'center', position: 'relative', margin: '0.5rem 0' }}>
+                    <span style={{ background: '#fff', padding: '0 1rem', color: '#666', fontWeight: '500', position: 'relative', zIndex: 1 }}>OR</span>
+                    <div style={{ position: 'absolute', top: '50%', left: 0, right: 0, height: '1px', background: '#e0e0e0', zIndex: 0 }}></div>
+                  </div>
+
+                  {/* UPI Section */}
+                  <div className="kyc-item" style={{ background: '#fff', padding: '1.5rem', borderRadius: '12px', border: '1px solid #e0e0e0', display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
+                    <div style={{ width: '60px', height: '60px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#f9f9f9', borderRadius: '50%' }}>
+                      <img
+                        src="https://upload.wikimedia.org/wikipedia/commons/e/e1/UPI-Logo-vector.svg"
+                        alt="UPI"
+                        style={{ width: '40px' }}
+                      />
+                    </div>
+                    <div style={{ flex: 1 }}>
+                      <label style={{ display: 'block', fontWeight: '600', marginBottom: '0.5rem', color: '#4caf50' }}>UPI ID</label>
+                      <input
+                        type="text"
+                        name="upiId"
+                        value={profileData.upiId}
+                        onChange={handleInputChange}
+                        placeholder="Enter your UPI ID (e.g., name@upi)"
+                        style={{ width: '100%', padding: '0.8rem', borderRadius: '6px', border: '1px solid #ccc' }}
+                      />
+                    </div>
+                  </div>
+
+                  <button
+                    onClick={handleSaveKYC}
+                    disabled={isSaving}
+                    className="kyc-btn-submit"
+                  >
+                    {isSaving ? 'Saving...' : <><FaCheck /> Submit KYC Details</>}
+                  </button>
+
+                </div>
               </div>
             </div>
           )}
         </div>
       </div>
-    </div >
+    </div>
   );
 }
 

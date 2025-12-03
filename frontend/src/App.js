@@ -24,6 +24,8 @@ import Notifications from "./pages/Notifications";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import ManageUsers from "./pages/admin/ManageUsers";
 import ManageProjects from "./pages/admin/ManageProjects";
+import ProjectRequests from "./pages/admin/ProjectRequests";
+import UserLicenses from "./pages/admin/UserLicenses";
 
 import "./App.css";
 
@@ -149,6 +151,24 @@ function App() {
               element={
                 <ProtectedRoute allowedRoles={["admin"]}>
                   <ManageProjects />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
+              path="/admin/requests"
+              element={
+                <ProtectedRoute allowedRoles={["admin"]}>
+                  <ProjectRequests />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
+              path="/admin/licenses"
+              element={
+                <ProtectedRoute allowedRoles={["admin"]}>
+                  <UserLicenses />
                 </ProtectedRoute>
               }
             />

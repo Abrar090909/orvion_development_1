@@ -16,7 +16,9 @@ function ManageProjects() {
     title: "",
     description: "",
     budget: "",
-    deadline: ""
+    deadline: "",
+    skills: "",
+    image: ""
   });
 
   useEffect(() => {
@@ -58,11 +60,13 @@ function ManageProjects() {
         description: newProject.description,
         budget: Number(newProject.budget) || 0,
         deadline: newProject.deadline,
+        skills: newProject.skills.split(',').map(s => s.trim()).filter(s => s),
+        image: newProject.image,
         createdBy: auth.currentUser?.uid || "admin"
       });
 
       alert("Project created successfully!");
-      setNewProject({ title: "", description: "", budget: "", deadline: "" });
+      setNewProject({ title: "", description: "", budget: "", deadline: "", skills: "", image: "" });
       setShowCreateForm(false);
       loadData();
     } catch (error) {
@@ -74,19 +78,30 @@ function ManageProjects() {
   const handleAssign = async (projectId, freelancerId) => {
     if (!freelancerId) return;
 
-    const freelancer = users.find(u => u._id === freelancerId);
-    if (!freelancer) return;
+    let freelancerName = "";
+
+    if (freelancerId === "ALL") {
+      freelancerName = "All Users";
+    } else {
+      const freelancer = users.find(u => u._id === freelancerId);
+      if (!freelancer) return;
+      freelancerName = freelancer.name;
+    }
 
     try {
-      await projectService.assignFreelancer(projectId, freelancerId, freelancer.name);
+      await projectService.assignFreelancer(projectId, freelancerId, freelancerName);
 
-      // Send notification to the assigned user
-      const project = projects.find(p => p._id === projectId);
-      if (project) {
-        await createNotification(
-          freelancerId,
-          NotificationTemplates.projectAssigned(project.title)
-        );
+      if (freelancerId === "ALL") {
+        // Notify all users? Maybe too spammy, skipping for now or implement later
+      } else {
+        // Send notification to the assigned user
+        const project = projects.find(p => p._id === projectId);
+        if (project) {
+          await createNotification(
+            freelancerId,
+            NotificationTemplates.projectAssigned(project.title)
+          );
+        }
       }
 
       alert("Project assigned successfully!");
@@ -194,90 +209,115 @@ function ManageProjects() {
                   />
                 </div>
               </div>
+
+              <div className="form-group">
+                <label>Skills (comma separated)</label>
+                <input
+                  type="text"
+                  value={newProject.skills}
+                  onChange={(e) => setNewProject({ ...newProject, skills: e.target.value })}
+                  placeholder="e.g. React, Node.js, Python"
+                />
+              </div>
+              <div className="form-group">
+                <label>Cover Image URL (Optional)</label>
+                <input
+                  type="text"
+                  value={newProject.image}
+                  onChange={(e) => setNewProject({ ...newProject, image: e.target.value })}
+                  placeholder="https://example.com/image.jpg"
+                />
+              </div>
               <button type="submit" className="btn-primary">Create Project</button>
             </form>
           </div>
-        )}
+        )
+        }
 
-        {loading ? (
-          <p>Loading projects...</p>
-        ) : (
-          <div className="projects-table-wrapper">
-            <table className="projects-table">
-              <thead>
-                <tr>
-                  <th>Title</th>
-                  <th>Description</th>
-                  <th>Budget</th>
-                  <th>Deadline</th>
-                  <th>Assigned To</th>
-                  <th>Status</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {projects.length === 0 ? (
+        {
+          loading ? (
+            <p>Loading projects...</p>
+          ) : (
+            <div className="projects-table-wrapper">
+              <table className="projects-table">
+                <thead>
                   <tr>
-                    <td colSpan="7" style={{ textAlign: 'center' }}>No projects yet</td>
+                    <th>Title</th>
+                    <th>Description</th>
+                    <th>Budget</th>
+                    <th>Deadline</th>
+                    <th>Assigned To</th>
+                    <th>Status</th>
+                    <th>Actions</th>
                   </tr>
-                ) : (
-                  projects.map((project) => (
-                    <tr key={project._id}>
-                      <td>{project.title}</td>
-                      <td className="description-cell">{project.description}</td>
-                      <td>₹{project.budget?.toLocaleString() || 0}</td>
-                      <td>{project.deadline || "Not set"}</td>
-                      <td>{project.assignedToName || "Unassigned"}</td>
-                      <td>
-                        <select
-                          value={project.status}
-                          onChange={(e) => handleStatusChange(project._id, e.target.value)}
-                          className="status-select"
-                        >
-                          <option value="Open">Open</option>
-                          <option value="Assigned">Assigned</option>
-                          <option value="In Progress">In Progress</option>
-                          <option value="QA">QA</option>
-                          <option value="Completed">Completed</option>
-                        </select>
-                      </td>
-                      <td>
-                        <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-                          <select
-                            onChange={(e) => handleAssign(project._id, e.target.value)}
-                            defaultValue=""
-                            className="assign-select"
-                          >
-                            <option value="" disabled>Assign to...</option>
-                            {users.map(user => (
-                              <option key={user._id} value={user._id}>
-                                {user.name}
-                              </option>
-                            ))}
-                          </select>
-                          <button
-                            onClick={() => handleDeleteProject(project._id)}
-                            className="btn-icon delete"
-                            style={{
-                              background: 'none',
-                              border: 'none',
-                              color: '#ff4d4f',
-                              cursor: 'pointer',
-                              padding: '0.5rem'
-                            }}
-                            title="Delete Project"
-                          >
-                            <FaTrash />
-                          </button>
-                        </div>
-                      </td>
+                </thead>
+                <tbody>
+                  {projects.length === 0 ? (
+                    <tr>
+                      <td colSpan="7" style={{ textAlign: 'center' }}>No projects yet</td>
                     </tr>
-                  ))
-                )}
-              </tbody>
-            </table>
-          </div>
-        )}
+                  ) : (
+                    projects.map((project) => (
+                      <React.Fragment key={project._id}>
+                        <tr>
+                          <td>{project.title}</td>
+                          <td className="description-cell">{project.description}</td>
+                          <td>₹{project.budget?.toLocaleString() || 0}</td>
+                          <td>{project.deadline || "Not set"}</td>
+                          <td>{project.assignedToName || "Unassigned"}</td>
+                          <td>
+                            <select
+                              value={project.status}
+                              onChange={(e) => handleStatusChange(project._id, e.target.value)}
+                              className="status-select"
+                            >
+                              <option value="Open">Open</option>
+                              <option value="Assigned">Assigned</option>
+                              <option value="In Progress">In Progress</option>
+                              <option value="QA">QA</option>
+                              <option value="Completed">Completed</option>
+                            </select>
+                          </td>
+                          <td>
+                            <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+                              <select
+                                onChange={(e) => handleAssign(project._id, e.target.value)}
+                                defaultValue=""
+                                className="assign-select"
+                              >
+                                <option value="" disabled>Assign to...</option>
+                                <option value="ALL" style={{ fontWeight: 'bold', color: '#1a73e8' }}>Select All Users</option>
+                                {users.map(user => (
+                                  <option key={user._id} value={user._id}>
+                                    {user.name}
+                                  </option>
+                                ))}
+                              </select>
+                              <button
+                                onClick={() => handleDeleteProject(project._id)}
+                                className="btn-icon delete"
+                                style={{
+                                  background: 'none',
+                                  border: 'none',
+                                  color: '#ff4d4f',
+                                  cursor: 'pointer',
+                                  padding: '0.5rem'
+                                }}
+                                title="Delete Project"
+                              >
+                                <FaTrash />
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      </React.Fragment>
+                    ))
+                  )}
+                </tbody>
+              </table>
+            </div>
+          )
+        }
       </div>
     </div>
   );

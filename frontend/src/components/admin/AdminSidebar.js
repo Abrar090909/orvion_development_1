@@ -43,6 +43,8 @@ function AdminSidebar() {
           <Link to="/admin/dashboard">Dashboard</Link>
           <Link to="/admin/users">Manage Users</Link>
           <Link to="/admin/projects">Manage Projects</Link>
+          <Link to="/admin/requests">Project Requests</Link>
+          <Link to="/admin/licenses">Users License</Link>
         </nav>
       </div>
 

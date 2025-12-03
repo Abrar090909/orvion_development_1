@@ -46,18 +46,17 @@ function Landing() {
 
   // testimonials
   const testimonials = [
-    { text: "Orvion helped me land 5 consistent projects...", rating: 5 },
-    { text: "Smooth experience from start to finish...", rating: 5 },
-    { text: "Reliable payouts & responsive support.", rating: 5 },
+    { name: "Aarav Patel", role: "Freelance Data Analyst", text: "Orvion has been a game-changer. I found consistent data entry projects within days.", rating: 5 },
+    { name: "Priya Sharma", role: "Content Moderator", text: "The payout system is incredibly fast. I love the transparency and support.", rating: 5 },
+    { name: "Rohan Gupta", role: "AI Trainer", text: "Best platform for Indian freelancers. The projects are diverse and well-paid.", rating: 5 },
+    { name: "Sneha Reddy", role: "Voice Artist", text: "I was skeptical at first, but now I earn a steady income recording voiceovers.", rating: 5 },
+    { name: "Vikram Singh", role: "Transcriptionist", text: "Simple interface, great projects. Highly recommended for anyone looking for remote work.", rating: 5 },
+    { name: "Ananya Das", role: "Translator", text: "Finally a platform that values skills. The verification process was smooth.", rating: 5 },
+    { name: "Karthik Nair", role: "Image Annotator", text: "I've tried many sites, but Orvion is by far the most reliable for payments.", rating: 5 },
+    { name: "Meera Iyer", role: "Quality Analyst", text: "Great community and even better opportunities. Loving my journey here.", rating: 5 },
   ];
 
-  const [current, setCurrent] = useState(0);
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % testimonials.length);
-    }, 4000);
-    return () => clearInterval(interval);
-  }, [testimonials.length]);
+
 
   // NAV ACTIVE STATE
   useEffect(() => {
@@ -289,10 +288,22 @@ function Landing() {
           <h2 className="reveal">Loved by vendors worldwide</h2>
           <p className="landing-subtitle reveal">Join thousands of freelancers who trust Orvion</p>
 
-          <div className="landing-testimonial-box reveal">
-            <div className="landing-quote-mark">❝</div>
-            <div className="landing-stars">{"★".repeat(testimonials[current].rating)}</div>
-            <p>{testimonials[current].text}</p>
+          <div className="landing-testimonials-scroll reveal">
+            <div className="landing-testimonials-track">
+              {[...testimonials, ...testimonials].map((t, i) => (
+                <div key={i} className="landing-testimonial-card">
+                  <div className="landing-test-header">
+                    <div className="landing-test-avatar">{t.name[0]}</div>
+                    <div>
+                      <div className="landing-test-name">{t.name}</div>
+                      <div className="landing-test-role">{t.role}</div>
+                    </div>
+                  </div>
+                  <p className="landing-test-text">"{t.text}"</p>
+                  <div className="landing-stars">{"★".repeat(t.rating)}</div>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -303,9 +314,25 @@ function Landing() {
 
           <div className="pricing-row">
             {[
-              { name: "Basic", price: "₹499", feats: ["Up to 5 team members", "Up to 50 projects / month", "Weekly payout cycle", "Instant project access"] },
-              { name: "Standard", price: "₹999", feats: ["Up to 100 team members", "Up to 150 projects / month", "Priority project access", "Weekly analytics report"], rec: true },
-              { name: "Pro", price: "₹1,499", feats: ["Unlimited team members", "API access for automation", "VIP support", "Custom payout cycles"] }
+              {
+                name: "Basic",
+                price: "₹499",
+                feats: ["Up to 5 team members", "Up to 50 projects / month", "Weekly payout cycle", "Instant project access"],
+                link: "https://pages.razorpay.com/pl_RXmPvxndGAEt9k/view"
+              },
+              {
+                name: "Standard",
+                price: "₹999",
+                feats: ["Up to 100 team members", "Up to 150 projects / month", "Priority project access", "Weekly analytics report"],
+                rec: true,
+                link: "https://pages.razorpay.com/pl_RXmWdAyoTqKW1c/view"
+              },
+              {
+                name: "Pro",
+                price: "₹1,499",
+                feats: ["Unlimited team members", "API access for automation", "VIP support", "Custom payout cycles"],
+                link: "https://pages.razorpay.com/pl_RXntVQqWe1R06f/view"
+              }
             ].map((plan, i) => (
               <div key={i} className={`price-card reveal ${plan.rec ? "recommended" : ""}`}>
                 <div className="price-top">{plan.name}</div>
@@ -316,7 +343,9 @@ function Landing() {
                     <li key={j}>{f}</li>
                   ))}
                 </ul>
-                <button className="btn-gradient">Select</button>
+                <a href={plan.link} target="_blank" rel="noopener noreferrer" className="btn-gradient" style={{ display: 'inline-block', textDecoration: 'none', textAlign: 'center' }}>
+                  Select
+                </a>
               </div>
             ))}
           </div>

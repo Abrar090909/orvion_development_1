@@ -154,7 +154,7 @@ function Payments() {
           </div>
 
           <div className="payment-stat-card">
-            <h3 className="stat-card-title">Total Expected Payout</h3>
+            <h3 className="stat-card-title">Total Amount</h3>
             <p className="stat-card-amount">₹{stats.totalExpectedPayout.toLocaleString()}</p>
           </div>
         </div>

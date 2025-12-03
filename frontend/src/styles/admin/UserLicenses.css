@@ -1,0 +1,138 @@
+.user-licenses-page {
+    display: flex;
+    min-height: 100vh;
+    background: var(--bg-color);
+}
+
+.licenses-content {
+    flex: 1;
+    padding: 2.5rem;
+    margin-left: 250px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.licenses-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-shrink: 0;
+}
+
+.licenses-header h2 {
+    font-size: 2rem;
+    color: var(--text-main);
+    font-weight: 600;
+    margin: 0;
+}
+
+.licenses-search-bar {
+    display: flex;
+    align-items: center;
+    background: white;
+    padding: 0.8rem 1.2rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    width: 350px;
+    border: 1px solid var(--border-color);
+}
+
+.licenses-search-bar svg {
+    color: var(--text-muted);
+    margin-right: 0.8rem;
+}
+
+.licenses-search-bar input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 0.95rem;
+    color: var(--text-main);
+}
+
+.licenses-table-container {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    padding: 0;
+    box-shadow: var(--shadow-sm);
+    flex: 1;
+    overflow: auto;
+    min-height: 0;
+}
+
+.licenses-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.licenses-table th {
+    text-align: left;
+    padding: 1.2rem 1rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.licenses-table td {
+    padding: 1.2rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-main);
+    vertical-align: middle;
+}
+
+.licenses-table tr:last-child td {
+    border-bottom: none;
+}
+
+.licenses-table tr:hover td {
+    background: rgba(0, 0, 0, 0.01);
+}
+
+.license-status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.days-remaining {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+    .licenses-content {
+        margin-left: 0;
+        padding: 1.5rem;
+    }
+
+    .licenses-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .licenses-search-bar {
+        width: 100%;
+    }
+}

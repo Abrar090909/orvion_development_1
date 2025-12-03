@@ -34,6 +34,15 @@ const updateUserStats = async (userId, totalProjects, activeProjects, completedP
     return { message: "Stats updated successfully" };
 };
 
+const updateUserLicense = async (userId, licenseKey, licenseExpiry) => {
+    const userRef = doc(db, "users", userId);
+    await updateDoc(userRef, {
+        licenseKey,
+        licenseExpiry
+    });
+    return { message: "License updated successfully" };
+};
+
 const clearUserData = async (userId) => {
     const userRef = doc(db, "users", userId);
 
@@ -57,6 +66,7 @@ const userService = {
     updateUserProfile,
     updateUserPayment,
     updateUserStats,
+    updateUserLicense,
     clearUserData,
 };
 

@@ -40,14 +40,14 @@ export default function Sidebar() {
     {
       name: "Available Projects",
       icon: <FaFolderOpen />,
-      path: "https://www.nextgenaiinx.com/open-project-s",
-      external: true
+      path: "/available-projects",
+      external: false
     },
     {
       name: "My Projects",
       icon: <FaClipboardList />,
-      path: "https://dashboard.scale.com/login?redirect_url=%2Fstudio%2Fannotate%3FstudioProjectId%3D6912dbb3810162f7560e33e8&clear=1",
-      external: true
+      path: "/my-projects",
+      external: false
     },
     { name: "Profile", icon: <FaUser />, path: "/profile", external: false },
     { name: "Payments", icon: <FaCreditCard />, path: "/payments", external: false }

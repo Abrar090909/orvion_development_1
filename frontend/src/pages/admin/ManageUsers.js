@@ -24,7 +24,12 @@ function ManageUsers() {
     amount: "",
     description: "",
     status: "Paid",
+    status: "Paid",
     date: new Date().toISOString().split('T')[0]
+  });
+  const [licenseData, setLicenseData] = useState({
+    key: "",
+    expiry: ""
   });
   const [showProfileModal, setShowProfileModal] = useState(false);
   const [showHistoryModal, setShowHistoryModal] = useState(false);
@@ -73,6 +78,10 @@ function ManageUsers() {
       completedProjects: user.completedProjects || 0,
       totalEarnings: user.totalEarnings || 0,
     });
+    setLicenseData({
+      key: user.licenseKey || "",
+      expiry: user.licenseExpiry || ""
+    });
   };
 
   const handleUpdatePayment = async () => {
@@ -106,6 +115,24 @@ function ManageUsers() {
     } catch (error) {
       console.error("Failed to update stats", error);
       alert("Failed to update stats.");
+    }
+  };
+
+  const handleUpdateLicense = async () => {
+    if (!selectedUser) return;
+
+    try {
+      const userId = selectedUser.id || selectedUser._id;
+      await userService.updateUserLicense(
+        userId,
+        licenseData.key,
+        licenseData.expiry
+      );
+      alert("License updated successfully!");
+      fetchUsers();
+    } catch (error) {
+      console.error("Failed to update license", error);
+      alert("Failed to update license.");
     }
   };
 
@@ -392,6 +419,30 @@ function ManageUsers() {
                 </div>
 
                 <div className="detail-section">
+                  <h4>License Management</h4>
+                  <div className="input-group">
+                    <label>License Key</label>
+                    <input
+                      type="text"
+                      value={licenseData.key}
+                      onChange={(e) => setLicenseData({ ...licenseData, key: e.target.value })}
+                      placeholder="Enter license key"
+                    />
+                  </div>
+                  <div className="input-group">
+                    <label>License Expiry</label>
+                    <input
+                      type="date"
+                      value={licenseData.expiry}
+                      onChange={(e) => setLicenseData({ ...licenseData, expiry: e.target.value })}
+                    />
+                  </div>
+                  <button onClick={handleUpdateLicense} className="btn-primary">
+                    Update License
+                  </button>
+                </div>
+
+                <div className="detail-section">
                   <h4>Add Payment History</h4>
                   <div className="payment-history-form">
                     <div className="input-group">
@@ -507,137 +558,154 @@ function ManageUsers() {
                 </div>
               </div>
             </div>
+            <div>
+              <label style={{ fontWeight: '600', color: '#666', fontSize: '0.9rem' }}>KYC Details</label>
+              <div style={{ marginTop: '0.5rem', display: 'grid', gap: '0.5rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                  <span style={{ fontWeight: '500', minWidth: '70px' }}>AirTM:</span>
+                  <span>{selectedUser.paypalId || 'Not provided'}</span>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                  <span style={{ fontWeight: '500', minWidth: '70px' }}>UPI:</span>
+                  <span>{selectedUser.upiId || 'Not provided'}</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       )}
 
       {/* Payment History Modal */}
-      {showHistoryModal && selectedUser && (
-        <div className="modal-overlay" style={{
-          position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-          background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000
-        }}>
-          <div className="modal-content" style={{
-            background: 'white', padding: '2rem', borderRadius: '12px', width: '90%', maxWidth: '600px',
-            position: 'relative', maxHeight: '90vh', overflowY: 'auto'
+      {
+        showHistoryModal && selectedUser && (
+          <div className="modal-overlay" style={{
+            position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
+            background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000
           }}>
-            <button onClick={closeModals} style={{
-              position: 'absolute', top: '1rem', right: '1rem', background: 'none', border: 'none', fontSize: '1.2rem', cursor: 'pointer'
+            <div className="modal-content" style={{
+              background: 'white', padding: '2rem', borderRadius: '12px', width: '90%', maxWidth: '600px',
+              position: 'relative', maxHeight: '90vh', overflowY: 'auto'
             }}>
-              <FaTimes />
-            </button>
-            <h3 style={{ marginBottom: '1.5rem', borderBottom: '1px solid #eee', paddingBottom: '1rem' }}>Payment History</h3>
+              <button onClick={closeModals} style={{
+                position: 'absolute', top: '1rem', right: '1rem', background: 'none', border: 'none', fontSize: '1.2rem', cursor: 'pointer'
+              }}>
+                <FaTimes />
+              </button>
+              <h3 style={{ marginBottom: '1.5rem', borderBottom: '1px solid #eee', paddingBottom: '1rem' }}>Payment History</h3>
 
-            {loadingHistory ? (
-              <p>Loading history...</p>
-            ) : (
-              <div className="history-list">
-                {userPaymentHistory.length === 0 ? (
-                  <p style={{ textAlign: 'center', color: '#666' }}>No payment history found.</p>
-                ) : (
-                  <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-                    <thead>
-                      <tr style={{ background: '#f8f9fa', textAlign: 'left' }}>
-                        <th style={{ padding: '0.8rem', borderBottom: '1px solid #eee' }}>Date</th>
-                        <th style={{ padding: '0.8rem', borderBottom: '1px solid #eee' }}>Description</th>
-                        <th style={{ padding: '0.8rem', borderBottom: '1px solid #eee' }}>Amount</th>
-                        <th style={{ padding: '0.8rem', borderBottom: '1px solid #eee' }}>Status</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {userPaymentHistory.map((payment) => (
-                        <tr key={payment._id} style={{ borderBottom: '1px solid #eee' }}>
-                          <td style={{ padding: '0.8rem' }}>{payment.date}</td>
-                          <td style={{ padding: '0.8rem' }}>{payment.description}</td>
-                          <td style={{ padding: '0.8rem', fontWeight: '600' }}>₹{payment.amount?.toLocaleString()}</td>
-                          <td style={{ padding: '0.8rem' }}>
-                            <span style={{
-                              padding: '0.2rem 0.6rem', borderRadius: '100px', fontSize: '0.85rem',
-                              background: payment.status === 'Paid' ? '#e6f7ff' : '#fff7e6',
-                              color: payment.status === 'Paid' ? '#1890ff' : '#fa8c16'
-                            }}>
-                              {payment.status}
-                            </span>
-                          </td>
+              {loadingHistory ? (
+                <p>Loading history...</p>
+              ) : (
+                <div className="history-list">
+                  {userPaymentHistory.length === 0 ? (
+                    <p style={{ textAlign: 'center', color: '#666' }}>No payment history found.</p>
+                  ) : (
+                    <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+                      <thead>
+                        <tr style={{ background: '#f8f9fa', textAlign: 'left' }}>
+                          <th style={{ padding: '0.8rem', borderBottom: '1px solid #eee' }}>Date</th>
+                          <th style={{ padding: '0.8rem', borderBottom: '1px solid #eee' }}>Description</th>
+                          <th style={{ padding: '0.8rem', borderBottom: '1px solid #eee' }}>Amount</th>
+                          <th style={{ padding: '0.8rem', borderBottom: '1px solid #eee' }}>Status</th>
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                )}
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-      {/* Clear Data Confirmation Modal */}
-      {showClearDataModal && selectedUser && createPortal(
-        <div style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          backgroundColor: 'rgba(0, 0, 0, 0.5)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          zIndex: 9999
-        }}>
-          <div style={{
-            backgroundColor: '#FFFFFF',
-            padding: '24px',
-            borderRadius: '12px',
-            width: '90%',
-            maxWidth: '400px',
-            boxShadow: '0 4px 20px rgba(0, 0, 0, 0.15)',
-            textAlign: 'center',
-            position: 'relative',
-            zIndex: 10000
-          }}>
-            <h3 style={{ margin: '0 0 16px 0', color: '#333' }}>Clear User Data</h3>
-            <p style={{ margin: '0 0 24px 0', color: '#666' }}>
-              Are you sure you want to clear all data for <strong>{selectedUser.name}</strong>?
-              <br /><br />
-              <span style={{ fontSize: '0.9em', color: '#ff4d4f' }}>
-                This will delete their payment history and reset their stats. This action cannot be undone.
-              </span>
-            </p>
-            <div style={{ display: 'flex', gap: '12px', justifyContent: 'center' }}>
-              <button
-                onClick={cancelClearData}
-                style={{
-                  padding: '8px 20px',
-                  borderRadius: '6px',
-                  border: '1px solid #ddd',
-                  background: 'white',
-                  cursor: 'pointer',
-                  fontSize: '14px',
-                  color: '#666'
-                }}
-              >
-                Cancel
-              </button>
-              <button
-                onClick={confirmClearData}
-                style={{
-                  padding: '8px 20px',
-                  borderRadius: '6px',
-                  border: 'none',
-                  background: '#ff4d4f',
-                  color: 'white',
-                  cursor: 'pointer',
-                  fontSize: '14px',
-                  fontWeight: '500'
-                }}
-              >
-                Clear Data
-              </button>
+                      </thead>
+                      <tbody>
+                        {userPaymentHistory.map((payment) => (
+                          <tr key={payment._id} style={{ borderBottom: '1px solid #eee' }}>
+                            <td style={{ padding: '0.8rem' }}>{payment.date}</td>
+                            <td style={{ padding: '0.8rem' }}>{payment.description}</td>
+                            <td style={{ padding: '0.8rem', fontWeight: '600' }}>₹{payment.amount?.toLocaleString()}</td>
+                            <td style={{ padding: '0.8rem' }}>
+                              <span style={{
+                                padding: '0.2rem 0.6rem', borderRadius: '100px', fontSize: '0.85rem',
+                                background: payment.status === 'Paid' ? '#e6f7ff' : '#fff7e6',
+                                color: payment.status === 'Paid' ? '#1890ff' : '#fa8c16'
+                              }}>
+                                {payment.status}
+                              </span>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  )}
+                </div>
+              )}
             </div>
           </div>
-        </div>,
-        document.body
-      )}
-    </div>
+        )
+      }
+      {/* Clear Data Confirmation Modal */}
+      {
+        showClearDataModal && selectedUser && createPortal(
+          <div style={{
+            position: 'fixed',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            backgroundColor: 'rgba(0, 0, 0, 0.5)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 9999
+          }}>
+            <div style={{
+              backgroundColor: '#FFFFFF',
+              padding: '24px',
+              borderRadius: '12px',
+              width: '90%',
+              maxWidth: '400px',
+              boxShadow: '0 4px 20px rgba(0, 0, 0, 0.15)',
+              textAlign: 'center',
+              position: 'relative',
+              zIndex: 10000
+            }}>
+              <h3 style={{ margin: '0 0 16px 0', color: '#333' }}>Clear User Data</h3>
+              <p style={{ margin: '0 0 24px 0', color: '#666' }}>
+                Are you sure you want to clear all data for <strong>{selectedUser.name}</strong>?
+                <br /><br />
+                <span style={{ fontSize: '0.9em', color: '#ff4d4f' }}>
+                  This will delete their payment history and reset their stats. This action cannot be undone.
+                </span>
+              </p>
+              <div style={{ display: 'flex', gap: '12px', justifyContent: 'center' }}>
+                <button
+                  onClick={cancelClearData}
+                  style={{
+                    padding: '8px 20px',
+                    borderRadius: '6px',
+                    border: '1px solid #ddd',
+                    background: 'white',
+                    cursor: 'pointer',
+                    fontSize: '14px',
+                    color: '#666'
+                  }}
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={confirmClearData}
+                  style={{
+                    padding: '8px 20px',
+                    borderRadius: '6px',
+                    border: 'none',
+                    background: '#ff4d4f',
+                    color: 'white',
+                    cursor: 'pointer',
+                    fontSize: '14px',
+                    fontWeight: '500'
+                  }}
+                >
+                  Clear Data
+                </button>
+              </div>
+            </div>
+          </div>,
+          document.body
+        )
+      }
+    </div >
   );
 }
 
