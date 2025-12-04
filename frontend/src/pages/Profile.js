@@ -13,6 +13,7 @@ import {
   FaSave,
   FaCheck,
   FaCopy,
+  FaSpinner,
 } from "react-icons/fa";
 import ScratchCard from "../components/ScratchCard";
 import paypalLogo from "../assets/paypal-logo.jpg";
