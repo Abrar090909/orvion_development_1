@@ -36,6 +36,7 @@ function Profile() {
   const [isEditing, setIsEditing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [kycSuccess, setKycSuccess] = useState(false);
   const [saveMessage, setSaveMessage] = useState("");
   const [isLicenseRevealed, setIsLicenseRevealed] = useState(false);
 
@@ -132,11 +133,11 @@ function Profile() {
       });
 
       setIsSaving(false);
-      setIsSuccess(true);
+      setKycSuccess(true);
       setSaveMessage("KYC details updated successfully!");
 
       setTimeout(() => {
-        setIsSuccess(false);
+        setKycSuccess(false);
         setSaveMessage("");
       }, 3000);
     } catch (error) {
@@ -393,12 +394,14 @@ function Profile() {
                   </div>
 
                   <div style={{ display: 'flex', gap: '1rem', marginTop: '1.5rem' }}>
-                    <button
-                      onClick={() => window.open('https://pages.razorpay.com/stores/st_RbNq9z8lf79jWw', '_blank')}
-                      className="license-btn-renew"
-                    >
-                      {profileData.licenseExpiry ? "Renew License" : "Buy License"}
-                    </button>
+                    {profileData.licenseExpiry && (
+                      <button
+                        onClick={() => window.open('https://pages.razorpay.com/stores/st_RbNq9z8lf79jWw', '_blank')}
+                        className="license-btn-renew"
+                      >
+                        Renew License
+                      </button>
+                    )}
                     <button
                       onClick={() => window.open('https://pages.razorpay.com/stores/st_RbNq9z8lf79jWw', '_blank')}
                       className="license-btn-upgrade"
@@ -493,10 +496,30 @@ function Profile() {
 
                   <button
                     onClick={handleSaveKYC}
-                    disabled={isSaving}
-                    className="kyc-btn-submit"
+                    disabled={isSaving || kycSuccess}
+                    className={`kyc-btn-submit ${kycSuccess ? 'success' : ''}`}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '0.5rem',
+                      opacity: (isSaving || kycSuccess) ? 0.8 : 1,
+                      cursor: (isSaving || kycSuccess) ? 'default' : 'pointer'
+                    }}
                   >
-                    {isSaving ? 'Saving...' : <><FaCheck /> Submit KYC Details</>}
+                    {isSaving ? (
+                      <>
+                        <FaSpinner className="icon-spin" /> Saving...
+                      </>
+                    ) : kycSuccess ? (
+                      <>
+                        <FaCheck /> Details Submitted
+                      </>
+                    ) : (
+                      <>
+                        <FaCheck /> Submit KYC Details
+                      </>
+                    )}
                   </button>
 
                 </div>
