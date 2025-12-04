@@ -562,7 +562,7 @@ function ManageUsers() {
               <label style={{ fontWeight: '600', color: '#666', fontSize: '0.9rem' }}>KYC Details</label>
               <div style={{ marginTop: '0.5rem', display: 'grid', gap: '0.5rem' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <span style={{ fontWeight: '500', minWidth: '70px' }}>AirTM:</span>
+                  <span style={{ fontWeight: '500', minWidth: '70px' }}>PayPal:</span>
                   <span>{selectedUser.paypalId || 'Not provided'}</span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>

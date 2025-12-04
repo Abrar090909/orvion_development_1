@@ -15,7 +15,7 @@ import {
   FaCopy,
 } from "react-icons/fa";
 import ScratchCard from "../components/ScratchCard";
-import airtmLogo from "../assets/airtm-logo.png";
+import paypalLogo from "../assets/paypal-logo.jpg";
 
 function Profile() {
   const [activeTab, setActiveTab] = useState("personal");
@@ -29,7 +29,7 @@ function Profile() {
     skills: [],
     licenseKey: "",
     licenseExpiry: "",
-    airtmId: "",
+    paypalId: "",
     upiId: ""
   });
   const [loading, setLoading] = useState(true);
@@ -60,7 +60,7 @@ function Profile() {
             skills: userData.skills || [],
             licenseKey: userData.licenseKey || "",
             licenseExpiry: userData.licenseExpiry || "",
-            airtmId: userData.airtmId || "",
+            paypalId: userData.paypalId || "",
             upiId: userData.upiId || ""
           });
         }
@@ -127,7 +127,7 @@ function Profile() {
     setIsSaving(true);
     try {
       await userService.updateUserProfile(auth.currentUser.uid, {
-        airtmId: profileData.airtmId,
+        paypalId: profileData.paypalId,
         upiId: profileData.upiId
       });
 
@@ -397,7 +397,7 @@ function Profile() {
                       onClick={() => window.open('https://pages.razorpay.com/stores/st_RbNq9z8lf79jWw', '_blank')}
                       className="license-btn-renew"
                     >
-                      Renew License
+                      {profileData.licenseExpiry ? "Renew License" : "Buy License"}
                     </button>
                     <button
                       onClick={() => window.open('https://pages.razorpay.com/stores/st_RbNq9z8lf79jWw', '_blank')}
@@ -440,23 +440,23 @@ function Profile() {
 
                 <div className="kyc-grid" style={{ display: 'grid', gap: '1.5rem', marginTop: '1.5rem' }}>
 
-                  {/* Airtm Section */}
+                  {/* PayPal Section */}
                   <div className="kyc-item" style={{ background: '#fff', padding: '1.5rem', borderRadius: '12px', border: '1px solid #e0e0e0', display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
                     <div style={{ width: '60px', height: '60px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#f9f9f9', borderRadius: '50%' }}>
                       <img
-                        src={airtmLogo}
-                        alt="Airtm"
+                        src={paypalLogo}
+                        alt="PayPal"
                         style={{ width: '40px' }}
                       />
                     </div>
                     <div style={{ flex: 1 }}>
-                      <label style={{ display: 'block', fontWeight: '600', marginBottom: '0.5rem', color: '#003087' }}>Airtm Email</label>
+                      <label style={{ display: 'block', fontWeight: '600', marginBottom: '0.5rem', color: '#003087' }}>PayPal Email</label>
                       <input
                         type="email"
-                        name="airtmId"
-                        value={profileData.airtmId}
+                        name="paypalId"
+                        value={profileData.paypalId}
                         onChange={handleInputChange}
-                        placeholder="Enter your Airtm email"
+                        placeholder="Enter your PayPal email"
                         style={{ width: '100%', padding: '0.8rem', borderRadius: '6px', border: '1px solid #ccc' }}
                       />
                     </div>

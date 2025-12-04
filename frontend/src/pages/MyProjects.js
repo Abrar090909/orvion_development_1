@@ -140,6 +140,36 @@ function MyProjects() {
         <h2 className="page-title">My Projects (Personal Workspace)</h2>
         <p className="page-subtitle">Your active projects and pending requests.</p>
 
+        {/* Global Redirect Button */}
+        <a
+          href="https://dashboard.scale.com/login?redirect_url=%2Fstudio%2Fannotate%3FstudioProjectId%3D6912dbb3810162f7560e33e8&clear=1"
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{
+            display: 'inline-block',
+            marginTop: '1.5rem',
+            marginBottom: '1rem',
+            padding: '0.8rem 1.5rem',
+            background: 'var(--accent-primary)',
+            color: 'white',
+            borderRadius: '8px',
+            textDecoration: 'none',
+            fontWeight: '600',
+            boxShadow: '0 4px 12px rgba(0, 0, 0, 0.15)',
+            transition: 'transform 0.2s, box-shadow 0.2s'
+          }}
+          onMouseOver={(e) => {
+            e.currentTarget.style.transform = 'translateY(-2px)';
+            e.currentTarget.style.boxShadow = '0 6px 16px rgba(0, 0, 0, 0.2)';
+          }}
+          onMouseOut={(e) => {
+            e.currentTarget.style.transform = 'translateY(0)';
+            e.currentTarget.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.15)';
+          }}
+        >
+          Start Tasking Here ↗
+        </a>
+
         {loading ? (
           <p>Loading...</p>
         ) : !licenseStatus.valid ? (
