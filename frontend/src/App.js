@@ -1,7 +1,6 @@
 import React, { useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
-import { NotificationProvider } from "./context/NotificationContext";
 import ProtectedRoute from "./components/ProtectedRoute";
 import AOS from "aos";
 import "aos/dist/aos.css";
@@ -18,7 +17,6 @@ import Profile from "./pages/Profile";
 import Settings from "./pages/Settings";
 import MyProjects from "./pages/MyProjects";
 import AvailableProjects from "./pages/AvailableProjects";
-import Notifications from "./pages/Notifications";
 
 // Admin Pages
 import AdminDashboard from "./pages/admin/AdminDashboard";
@@ -36,149 +34,138 @@ function App() {
     });
   }, []);
   return (
-    <NotificationProvider>
-      <Router>
-        <div className="App">
-          <Routes>
-            {/* Public Routes */}
-            <Route path="/" element={<Landing />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/signup" element={<Signup />} />
+    <Router>
+      <div className="App">
+        <Routes>
+          {/* Public Routes */}
+          <Route path="/" element={<Landing />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
 
-            {/* Protected Routes */}
-            <Route
-              path="/dashboard"
-              element={
-                <ProtectedRoute>
-                  <Dashboard />
-                </ProtectedRoute>
-              }
-            />
+          {/* Protected Routes */}
+          <Route
+            path="/dashboard"
+            element={
+              <ProtectedRoute>
+                <Dashboard />
+              </ProtectedRoute>
+            }
+          />
 
-            <Route
-              path="/client-dashboard"
-              element={
-                <ProtectedRoute allowedRoles={["client"]}>
-                  <ClientDashboard />
-                </ProtectedRoute>
-              }
-            />
+          <Route
+            path="/client-dashboard"
+            element={
+              <ProtectedRoute allowedRoles={["client"]}>
+                <ClientDashboard />
+              </ProtectedRoute>
+            }
+          />
 
-            <Route
-              path="/freelancer-dashboard"
-              element={
-                <ProtectedRoute allowedRoles={["freelancer"]}>
-                  <FreelancerDashboard />
-                </ProtectedRoute>
-              }
-            />
+          <Route
+            path="/freelancer-dashboard"
+            element={
+              <ProtectedRoute allowedRoles={["freelancer"]}>
+                <FreelancerDashboard />
+              </ProtectedRoute>
+            }
+          />
 
-            <Route
-              path="/payments"
-              element={
-                <ProtectedRoute>
-                  <Payments />
-                </ProtectedRoute>
-              }
-            />
+          <Route
+            path="/payments"
+            element={
+              <ProtectedRoute>
+                <Payments />
+              </ProtectedRoute>
+            }
+          />
 
-            <Route
-              path="/profile"
-              element={
-                <ProtectedRoute>
-                  <Profile />
-                </ProtectedRoute>
-              }
-            />
+          <Route
+            path="/profile"
+            element={
+              <ProtectedRoute>
+                <Profile />
+              </ProtectedRoute>
+            }
+          />
 
-            <Route
-              path="/settings"
-              element={
-                <ProtectedRoute>
-                  <Settings />
-                </ProtectedRoute>
-              }
-            />
+          <Route
+            path="/settings"
+            element={
+              <ProtectedRoute>
+                <Settings />
+              </ProtectedRoute>
+            }
+          />
 
-            <Route
-              path="/my-projects"
-              element={
-                <ProtectedRoute>
-                  <MyProjects />
-                </ProtectedRoute>
-              }
-            />
+          <Route
+            path="/my-projects"
+            element={
+              <ProtectedRoute>
+                <MyProjects />
+              </ProtectedRoute>
+            }
+          />
 
-            <Route
-              path="/available-projects"
-              element={
-                <ProtectedRoute>
-                  <AvailableProjects />
-                </ProtectedRoute>
-              }
-            />
+          <Route
+            path="/available-projects"
+            element={
+              <ProtectedRoute>
+                <AvailableProjects />
+              </ProtectedRoute>
+            }
+          />
 
-            <Route
-              path="/notifications"
-              element={
-                <ProtectedRoute>
-                  <Notifications />
-                </ProtectedRoute>
-              }
-            />
+          {/* Admin Routes */}
+          <Route
+            path="/admin/dashboard"
+            element={
+              <ProtectedRoute allowedRoles={["admin"]}>
+                <AdminDashboard />
+              </ProtectedRoute>
+            }
+          />
 
-            {/* Admin Routes */}
-            <Route
-              path="/admin/dashboard"
-              element={
-                <ProtectedRoute allowedRoles={["admin"]}>
-                  <AdminDashboard />
-                </ProtectedRoute>
-              }
-            />
+          <Route
+            path="/admin/users"
+            element={
+              <ProtectedRoute allowedRoles={["admin"]}>
+                <ManageUsers />
+              </ProtectedRoute>
+            }
+          />
 
-            <Route
-              path="/admin/users"
-              element={
-                <ProtectedRoute allowedRoles={["admin"]}>
-                  <ManageUsers />
-                </ProtectedRoute>
-              }
-            />
+          <Route
+            path="/admin/projects"
+            element={
+              <ProtectedRoute allowedRoles={["admin"]}>
+                <ManageProjects />
+              </ProtectedRoute>
+            }
+          />
 
-            <Route
-              path="/admin/projects"
-              element={
-                <ProtectedRoute allowedRoles={["admin"]}>
-                  <ManageProjects />
-                </ProtectedRoute>
-              }
-            />
+          <Route
+            path="/admin/requests"
+            element={
+              <ProtectedRoute allowedRoles={["admin"]}>
+                <ProjectRequests />
+              </ProtectedRoute>
+            }
+          />
 
-            <Route
-              path="/admin/requests"
-              element={
-                <ProtectedRoute allowedRoles={["admin"]}>
-                  <ProjectRequests />
-                </ProtectedRoute>
-              }
-            />
+          <Route
+            path="/admin/licenses"
+            element={
+              <ProtectedRoute allowedRoles={["admin"]}>
+                <UserLicenses />
+              </ProtectedRoute>
+            }
+          />
 
-            <Route
-              path="/admin/licenses"
-              element={
-                <ProtectedRoute allowedRoles={["admin"]}>
-                  <UserLicenses />
-                </ProtectedRoute>
-              }
-            />
-
-            {/* Redirect unknown routes to landing */}
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </div>
-      </Router>
-    </NotificationProvider>
+          {/* Redirect unknown routes to landing */}
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </div>
+    </Router>
   );
 }
 

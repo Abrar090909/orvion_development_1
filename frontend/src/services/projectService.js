@@ -81,6 +81,26 @@ const assignFreelancer = async (projectId, freelancerId, freelancerName) => {
   return { message: "Freelancer assigned" };
 };
 
+const assignFreelancerClone = async (projectId, freelancerId, freelancerName) => {
+  // 1. Fetch original project
+  const originalProject = await fetchProjectById(projectId);
+
+  // 2. Clone it for the user
+  const { _id, ...projectData } = originalProject;
+
+  // Create new project for this user
+  await addDoc(collection(db, "projects"), {
+    ...projectData,
+    assignedTo: freelancerId,
+    assignedToName: freelancerName,
+    status: 'Assigned',
+    originalProjectId: projectId, // Link back to parent
+    clonedAt: new Date().toISOString()
+  });
+
+  return { message: "Project cloned and assigned" };
+};
+
 const updateProjectStatus = async (projectId, status) => {
   const projectRef = doc(db, "projects", projectId);
   await updateDoc(projectRef, { status });
@@ -146,6 +166,7 @@ const projectService = {
   fetchProjectById,
   createProject,
   assignFreelancer,
+  assignFreelancerClone,
   updateProjectStatus,
   deleteProject,
   requestProject,

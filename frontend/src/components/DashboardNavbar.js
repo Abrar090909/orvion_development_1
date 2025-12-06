@@ -3,7 +3,6 @@ import { FaUserCircle } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import { auth, db } from "../firebase";
 import { doc, getDoc } from "firebase/firestore";
-import NotificationBell from "./NotificationBell";
 import "../styles/Dashboard.css";
 
 export default function DashboardNavbar() {
@@ -74,7 +73,6 @@ export default function DashboardNavbar() {
       <h1 className="dashboard-title">Hi, {userName}</h1>
 
       <div className="navbar-right">
-        <NotificationBell />
         <div className="profile-dropdown-container" ref={profileDropdownRef} style={{ position: 'relative' }}>
           <button
             onClick={handleProfileClick}

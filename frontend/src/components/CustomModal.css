@@ -1,0 +1,123 @@
+/* CustomModal.css */
+.orvion-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    backdrop-filter: blur(4px);
+    animation: fadeIn 0.2s ease-out;
+}
+
+.orvion-modal-content {
+    background-color: #ffffff;
+    padding: 24px;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    position: relative;
+    z-index: 10000;
+    animation: scaleIn 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    font-family: 'Inter', sans-serif;
+}
+
+.orvion-modal-title {
+    margin: 0 0 12px 0;
+    color: #1f1f1f;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.orvion-modal-message {
+    margin: 0 0 24px 0;
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.orvion-modal-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.orvion-modal-btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+    min-width: 100px;
+}
+
+.orvion-modal-btn:hover {
+    transform: translateY(-1px);
+}
+
+.orvion-modal-btn:active {
+    transform: translateY(0);
+}
+
+/* Button Variants */
+.orvion-btn-primary {
+    background: #1890ff;
+    color: white;
+    box-shadow: 0 2px 8px rgba(24, 144, 255, 0.3);
+}
+
+.orvion-btn-primary:hover {
+    background: #40a9ff;
+}
+
+.orvion-btn-danger {
+    background: #ff4d4f;
+    color: white;
+    box-shadow: 0 2px 8px rgba(255, 77, 79, 0.3);
+}
+
+.orvion-btn-danger:hover {
+    background: #ff7875;
+}
+
+.orvion-btn-secondary {
+    background: #f0f0f0;
+    color: #595959;
+    border: 1px solid #d9d9d9;
+}
+
+.orvion-btn-secondary:hover {
+    background: #e6e6e6;
+    color: #262626;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

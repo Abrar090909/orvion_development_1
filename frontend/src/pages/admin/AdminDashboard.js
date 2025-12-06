@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { db } from "../../firebase";
 import { collection, getDocs } from "firebase/firestore";
 import AdminSidebar from "../../components/admin/AdminSidebar";
+import AdminHeader from "../../components/admin/AdminHeader";
 import "../../styles/admin/AdminDashboard.css";
 import { FaUsers, FaBriefcase, FaDollarSign, FaChartLine } from "react-icons/fa";
 
@@ -56,13 +57,13 @@ function AdminDashboard() {
       <AdminSidebar />
 
       <div className="admin-content">
-        <h1 className="admin-title">Admin Dashboard</h1>
-        <p className="admin-subtitle">Overview of platform statistics</p>
+        <AdminHeader title="Admin Dashboard" />
+        <p className="admin-subtitle" style={{ padding: '0 2rem' }}>Overview of platform statistics</p>
 
         {loading ? (
-          <p>Loading statistics...</p>
+          <p style={{ padding: '0 2rem' }}>Loading statistics...</p>
         ) : (
-          <div className="admin-grid">
+          <div className="admin-grid" style={{ padding: '0 2rem' }}>
             <div className="admin-card">
               <div className="card-icon" style={{ background: "#3b82f6" }}>
                 <FaUsers />

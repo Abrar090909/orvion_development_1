@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from "react";
-import { createPortal } from "react-dom";
 import { FaTrash, FaUser, FaHistory, FaTimes } from "react-icons/fa";
 import AdminSidebar from "../../components/admin/AdminSidebar";
+import AdminHeader from "../../components/admin/AdminHeader";
 import userService from "../../services/userService";
 import paymentService from "../../services/paymentService";
-import { createNotification, NotificationTemplates } from "../../services/notificationService";
 import "../../styles/admin/ManageUsers.css";
+import CustomModal from "../../components/CustomModal";
 
 function ManageUsers() {
   const [users, setUsers] = useState([]);
@@ -24,7 +24,6 @@ function ManageUsers() {
     amount: "",
     description: "",
     status: "Paid",
-    status: "Paid",
     date: new Date().toISOString().split('T')[0]
   });
   const [licenseData, setLicenseData] = useState({
@@ -35,7 +34,17 @@ function ManageUsers() {
   const [showHistoryModal, setShowHistoryModal] = useState(false);
   const [userPaymentHistory, setUserPaymentHistory] = useState([]);
   const [loadingHistory, setLoadingHistory] = useState(false);
-  const [showClearDataModal, setShowClearDataModal] = useState(false);
+
+  // Modal State
+  const [modalState, setModalState] = useState({
+    isOpen: false,
+    title: "",
+    message: "",
+    type: "info",
+    onConfirm: null,
+    confirmText: "OK",
+    cancelText: "Cancel"
+  });
 
   useEffect(() => {
     fetchUsers();
@@ -84,17 +93,33 @@ function ManageUsers() {
     });
   };
 
+  const showModal = (title, message, type = 'info', onConfirm = null, confirmText = 'OK', cancelText = 'Cancel') => {
+    setModalState({
+      isOpen: true,
+      title,
+      message,
+      type,
+      onConfirm: onConfirm ? () => { onConfirm(); setModalState(prev => ({ ...prev, isOpen: false })); } : null,
+      confirmText,
+      cancelText
+    });
+  };
+
+  const closeModal = () => {
+    setModalState(prev => ({ ...prev, isOpen: false }));
+  };
+
   const handleUpdatePayment = async () => {
     if (!selectedUser) return;
 
     try {
       const userId = selectedUser.id || selectedUser._id;
       await userService.updateUserPayment(userId, Number(paymentAmount));
-      alert("Payment updated successfully!");
+      showModal("Success", "Payment updated successfully!", "success");
       fetchUsers();
     } catch (error) {
       console.error("Failed to update payment", error);
-      alert("Failed to update payment.");
+      showModal("Error", "Failed to update payment.", "error");
     }
   };
 
@@ -110,11 +135,11 @@ function ManageUsers() {
         Number(stats.completedProjects),
         Number(stats.totalEarnings)
       );
-      alert("Stats updated successfully!");
+      showModal("Success", "Stats updated successfully!", "success");
       fetchUsers();
     } catch (error) {
       console.error("Failed to update stats", error);
-      alert("Failed to update stats.");
+      showModal("Error", "Failed to update stats.", "error");
     }
   };
 
@@ -128,17 +153,17 @@ function ManageUsers() {
         licenseData.key,
         licenseData.expiry
       );
-      alert("License updated successfully!");
+      showModal("Success", "License updated successfully!", "success");
       fetchUsers();
     } catch (error) {
       console.error("Failed to update license", error);
-      alert("Failed to update license.");
+      showModal("Error", "Failed to update license.", "error");
     }
   };
 
   const handleAddPaymentHistory = async () => {
     if (!selectedUser || !paymentHistory.amount || !paymentHistory.description) {
-      alert("Please fill in all payment history fields");
+      showModal("Input Required", "Please fill in all payment history fields", "info");
       return;
     }
 
@@ -155,16 +180,7 @@ function ManageUsers() {
         date: paymentHistory.date
       });
 
-      // Send notification to the user
-      await createNotification(
-        userId,
-        NotificationTemplates.paymentReceived(
-          Number(paymentHistory.amount),
-          paymentHistory.description
-        )
-      );
-
-      alert("Payment history added successfully!");
+      showModal("Success", "Payment history added successfully!", "success");
       setPaymentHistory({
         amount: "",
         description: "",
@@ -174,13 +190,20 @@ function ManageUsers() {
     } catch (error) {
       console.error("Failed to add payment history", error);
       console.error("Error details:", error.message);
-      alert(`Failed to add payment history: ${error.message}`);
+      showModal("Error", `Failed to add payment history: ${error.message}`, "error");
     }
   };
 
   const handleClearDataClick = () => {
     if (!selectedUser) return;
-    setShowClearDataModal(true);
+    showModal(
+      "Clear User Data",
+      `Are you sure you want to clear all data for ${selectedUser.name}? This will delete their payment history and reset their stats. This action cannot be undone.`,
+      "danger",
+      confirmClearData,
+      "Clear Data",
+      "Cancel"
+    );
   };
 
   const confirmClearData = async () => {
@@ -189,7 +212,7 @@ function ManageUsers() {
     try {
       const userId = selectedUser.id || selectedUser._id;
       await userService.clearUserData(userId);
-      alert("User data cleared successfully!");
+      showModal("Success", "User data cleared successfully!", "success");
       fetchUsers();
       // Reset local state
       setPaymentAmount("");
@@ -201,14 +224,8 @@ function ManageUsers() {
       });
     } catch (error) {
       console.error("Failed to clear user data", error);
-      alert("Failed to clear user data.");
-    } finally {
-      setShowClearDataModal(false);
+      showModal("Error", "Failed to clear user data.", "error");
     }
-  };
-
-  const cancelClearData = () => {
-    setShowClearDataModal(false);
   };
 
   const handleViewProfile = () => {
@@ -242,13 +259,13 @@ function ManageUsers() {
       <AdminSidebar />
 
       <div className="admin-main">
-        <h1>Manage Users</h1>
-        <p className="page-subtitle">Update user payments, stats, and payment history</p>
+        <AdminHeader title="Manage Users" />
+        <p className="page-subtitle" style={{ padding: '0 2rem' }}>Update user payments, stats, and payment history</p>
 
         {loading ? (
-          <p>Loading users...</p>
+          <p style={{ padding: '0 2rem' }}>Loading users...</p>
         ) : (
-          <div className="manage-users-layout">
+          <div className="manage-users-layout" style={{ padding: '0 2rem' }}>
             <div className="users-list">
               <h3>All Users ({users.length})</h3>
 
@@ -635,76 +652,18 @@ function ManageUsers() {
           </div>
         )
       }
-      {/* Clear Data Confirmation Modal */}
-      {
-        showClearDataModal && selectedUser && createPortal(
-          <div style={{
-            position: 'fixed',
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            backgroundColor: 'rgba(0, 0, 0, 0.5)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            zIndex: 9999
-          }}>
-            <div style={{
-              backgroundColor: '#FFFFFF',
-              padding: '24px',
-              borderRadius: '12px',
-              width: '90%',
-              maxWidth: '400px',
-              boxShadow: '0 4px 20px rgba(0, 0, 0, 0.15)',
-              textAlign: 'center',
-              position: 'relative',
-              zIndex: 10000
-            }}>
-              <h3 style={{ margin: '0 0 16px 0', color: '#333' }}>Clear User Data</h3>
-              <p style={{ margin: '0 0 24px 0', color: '#666' }}>
-                Are you sure you want to clear all data for <strong>{selectedUser.name}</strong>?
-                <br /><br />
-                <span style={{ fontSize: '0.9em', color: '#ff4d4f' }}>
-                  This will delete their payment history and reset their stats. This action cannot be undone.
-                </span>
-              </p>
-              <div style={{ display: 'flex', gap: '12px', justifyContent: 'center' }}>
-                <button
-                  onClick={cancelClearData}
-                  style={{
-                    padding: '8px 20px',
-                    borderRadius: '6px',
-                    border: '1px solid #ddd',
-                    background: 'white',
-                    cursor: 'pointer',
-                    fontSize: '14px',
-                    color: '#666'
-                  }}
-                >
-                  Cancel
-                </button>
-                <button
-                  onClick={confirmClearData}
-                  style={{
-                    padding: '8px 20px',
-                    borderRadius: '6px',
-                    border: 'none',
-                    background: '#ff4d4f',
-                    color: 'white',
-                    cursor: 'pointer',
-                    fontSize: '14px',
-                    fontWeight: '500'
-                  }}
-                >
-                  Clear Data
-                </button>
-              </div>
-            </div>
-          </div>,
-          document.body
-        )
-      }
+
+      {/* Custom Modal for Alerts and Confirmations */}
+      <CustomModal
+        isOpen={modalState.isOpen}
+        onClose={closeModal}
+        title={modalState.title}
+        message={modalState.message}
+        type={modalState.type}
+        onConfirm={modalState.onConfirm}
+        confirmText={modalState.confirmText}
+        cancelText={modalState.cancelText}
+      />
     </div >
   );
 }

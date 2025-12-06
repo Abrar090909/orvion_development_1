@@ -2,10 +2,11 @@ import React, { useState, useEffect } from "react";
 import { FaTrash } from "react-icons/fa";
 import { auth } from "../../firebase";
 import AdminSidebar from "../../components/admin/AdminSidebar";
+import AdminHeader from "../../components/admin/AdminHeader";
 import projectService from "../../services/projectService";
 import userService from "../../services/userService";
-import { createNotification, NotificationTemplates } from "../../services/notificationService";
 import "../../styles/admin/ManageProjects.css";
+import CustomModal from "../../components/CustomModal";
 
 function ManageProjects() {
   const [projects, setProjects] = useState([]);
@@ -19,6 +20,17 @@ function ManageProjects() {
     deadline: "",
     skills: "",
     image: ""
+  });
+
+  // Modal State
+  const [modalState, setModalState] = useState({
+    isOpen: false,
+    title: "",
+    message: "",
+    type: "info",
+    onConfirm: null,
+    confirmText: "OK",
+    cancelText: "Cancel"
   });
 
   useEffect(() => {
@@ -46,11 +58,27 @@ function ManageProjects() {
     }
   };
 
+  const showModal = (title, message, type = 'info', onConfirm = null, confirmText = 'OK', cancelText = 'Cancel') => {
+    setModalState({
+      isOpen: true,
+      title,
+      message,
+      type,
+      onConfirm: onConfirm ? () => { onConfirm(); setModalState(prev => ({ ...prev, isOpen: false })); } : null,
+      confirmText,
+      cancelText
+    });
+  };
+
+  const closeModal = () => {
+    setModalState(prev => ({ ...prev, isOpen: false }));
+  };
+
   const handleCreateProject = async (e) => {
     e.preventDefault();
 
     if (!newProject.title || !newProject.description) {
-      alert("Please fill in title and description");
+      showModal("Input Required", "Please fill in title and description", "info");
       return;
     }
 
@@ -65,13 +93,13 @@ function ManageProjects() {
         createdBy: auth.currentUser?.uid || "admin"
       });
 
-      alert("Project created successfully!");
+      showModal("Success", "Project created successfully!", "success");
       setNewProject({ title: "", description: "", budget: "", deadline: "", skills: "", image: "" });
       setShowCreateForm(false);
       loadData();
     } catch (error) {
       console.error("Failed to create project", error);
-      alert("Failed to create project.");
+      showModal("Error", "Failed to create project.", "error");
     }
   };
 
@@ -90,64 +118,44 @@ function ManageProjects() {
 
     try {
       await projectService.assignFreelancer(projectId, freelancerId, freelancerName);
-
-      if (freelancerId === "ALL") {
-        // Notify all users? Maybe too spammy, skipping for now or implement later
-      } else {
-        // Send notification to the assigned user
-        const project = projects.find(p => p._id === projectId);
-        if (project) {
-          await createNotification(
-            freelancerId,
-            NotificationTemplates.projectAssigned(project.title)
-          );
-        }
-      }
-
-      alert("Project assigned successfully!");
+      showModal("Success", "Project assigned successfully!", "success");
       loadData();
     } catch (error) {
       console.error("Failed to assign project", error);
-      alert("Failed to assign project.");
+      showModal("Error", "Failed to assign project.", "error");
     }
   };
 
   const handleStatusChange = async (projectId, newStatus) => {
     try {
       await projectService.updateProjectStatus(projectId, newStatus);
-
-      // Send notification to the assigned user if exists
-      const project = projects.find(p => p._id === projectId);
-      if (project && project.assignedTo) {
-        await createNotification(
-          project.assignedTo,
-          NotificationTemplates.systemUpdate(
-            "Project Status Updated",
-            `The status of your project "${project.title}" has been updated to "${newStatus}".`
-          )
-        );
-      }
-
-      alert("Status updated successfully!");
-      loadData();
-      alert("Status updated successfully!");
+      showModal("Success", "Status updated successfully!", "success");
       loadData();
     } catch (error) {
       console.error("Failed to update status", error);
-      alert("Failed to update status.");
+      showModal("Error", "Failed to update status.", "error");
     }
   };
 
-  const handleDeleteProject = async (projectId) => {
-    if (window.confirm("Are you sure you want to delete this project? This action cannot be undone.")) {
-      try {
-        await projectService.deleteProject(projectId);
-        alert("Project deleted successfully!");
-        loadData();
-      } catch (error) {
-        console.error("Failed to delete project", error);
-        alert("Failed to delete project.");
-      }
+  const handleDeleteProject = (projectId) => {
+    showModal(
+      "Delete Project",
+      "Are you sure you want to delete this project? This action cannot be undone.",
+      "danger",
+      () => confirmDeleteProject(projectId),
+      "Delete",
+      "Cancel"
+    );
+  };
+
+  const confirmDeleteProject = async (projectId) => {
+    try {
+      await projectService.deleteProject(projectId);
+      showModal("Success", "Project deleted successfully!", "success");
+      loadData();
+    } catch (error) {
+      console.error("Failed to delete project", error);
+      showModal("Error", "Failed to delete project.", "error");
     }
   };
 
@@ -156,8 +164,8 @@ function ManageProjects() {
       <AdminSidebar />
 
       <div className="admin-content">
-        <div className="page-header">
-          <h1 className="admin-title">Manage Projects</h1>
+        <AdminHeader title="Manage Projects" />
+        <div className="page-header" style={{ padding: '0 2rem', marginTop: '1rem' }}>
           <button
             className="btn-create"
             onClick={() => setShowCreateForm(!showCreateForm)}
@@ -167,7 +175,7 @@ function ManageProjects() {
         </div>
 
         {showCreateForm && (
-          <div className="create-project-form">
+          <div className="create-project-form" style={{ margin: '1rem 2rem' }}>
             <h3>Create New Project</h3>
             <form onSubmit={handleCreateProject}>
               <div className="form-group">
@@ -236,9 +244,9 @@ function ManageProjects() {
 
         {
           loading ? (
-            <p>Loading projects...</p>
+            <p style={{ padding: '0 2rem' }}>Loading projects...</p>
           ) : (
-            <div className="projects-table-wrapper">
+            <div className="projects-table-wrapper" style={{ padding: '0 2rem' }}>
               <table className="projects-table">
                 <thead>
                   <tr>
@@ -319,6 +327,16 @@ function ManageProjects() {
           )
         }
       </div>
+      <CustomModal
+        isOpen={modalState.isOpen}
+        onClose={closeModal}
+        title={modalState.title}
+        message={modalState.message}
+        type={modalState.type}
+        onConfirm={modalState.onConfirm}
+        confirmText={modalState.confirmText}
+        cancelText={modalState.cancelText}
+      />
     </div>
   );
 }

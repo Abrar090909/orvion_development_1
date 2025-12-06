@@ -77,10 +77,11 @@
 }
 
 .card-value {
-  font-size: 2rem;
+  font-size: 1.5rem;
   color: var(--text-main);
   margin: 0 0 0.25rem 0;
   font-weight: 700;
+  word-break: break-all;
 }
 
 .card-label {

@@ -10,13 +10,13 @@ import {
   FaIdCard,
   FaExclamationTriangle,
   FaEdit,
-  FaSave,
   FaCheck,
   FaCopy,
   FaSpinner,
 } from "react-icons/fa";
 import ScratchCard from "../components/ScratchCard";
 import paypalLogo from "../assets/paypal-logo.jpg";
+import CustomModal from "../components/CustomModal";
 
 function Profile() {
   const [activeTab, setActiveTab] = useState("personal");
@@ -36,10 +36,18 @@ function Profile() {
   const [loading, setLoading] = useState(true);
   const [isEditing, setIsEditing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
-  const [isSuccess, setIsSuccess] = useState(false);
-  const [kycSuccess, setKycSuccess] = useState(false);
-  const [saveMessage, setSaveMessage] = useState("");
   const [isLicenseRevealed, setIsLicenseRevealed] = useState(false);
+
+  // Modal State
+  const [modalState, setModalState] = useState({
+    isOpen: false,
+    title: "",
+    message: "",
+    type: "info",
+    onConfirm: null,
+    confirmText: "OK",
+    cancelText: "Cancel"
+  });
 
   useEffect(() => {
     const fetchProfile = async () => {
@@ -76,6 +84,22 @@ function Profile() {
     fetchProfile();
   }, []);
 
+  const showModal = (title, message, type = 'info', onConfirm = null, confirmText = 'OK', cancelText = 'Cancel') => {
+    setModalState({
+      isOpen: true,
+      title,
+      message,
+      type,
+      onConfirm: onConfirm ? () => { onConfirm(); setModalState(prev => ({ ...prev, isOpen: false })); } : null,
+      confirmText,
+      cancelText
+    });
+  };
+
+  const closeModal = () => {
+    setModalState(prev => ({ ...prev, isOpen: false }));
+  };
+
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setProfileData(prev => ({
@@ -107,19 +131,12 @@ function Profile() {
       });
 
       setIsSaving(false);
-      setIsSuccess(true);
-      setSaveMessage("Profile updated successfully!");
       setIsEditing(false);
-
-      setTimeout(() => {
-        setIsSuccess(false);
-        setSaveMessage("");
-      }, 3000);
+      showModal("Success", "Profile updated successfully!", "success");
     } catch (error) {
       console.error("Error saving profile:", error);
       setIsSaving(false);
-      setSaveMessage("Error saving profile. Please try again.");
-      setTimeout(() => setSaveMessage(""), 3000);
+      showModal("Error", "Error saving profile. Please try again.", "error");
     }
   };
 
@@ -134,18 +151,11 @@ function Profile() {
       });
 
       setIsSaving(false);
-      setKycSuccess(true);
-      setSaveMessage("KYC details updated successfully!");
-
-      setTimeout(() => {
-        setKycSuccess(false);
-        setSaveMessage("");
-      }, 3000);
+      showModal("Success", "KYC details updated successfully!", "success");
     } catch (error) {
       console.error("Error saving KYC:", error);
       setIsSaving(false);
-      setSaveMessage("Error saving KYC details.");
-      setTimeout(() => setSaveMessage(""), 3000);
+      showModal("Error", "Error saving KYC details.", "error");
     }
   };
 
@@ -168,12 +178,6 @@ function Profile() {
         <div className="profile-header">
           <h2 className="page-title">Profile</h2>
         </div>
-
-        {saveMessage && (
-          <div className={`save-message ${saveMessage.includes('Error') ? 'error' : 'success'}`}>
-            {saveMessage}
-          </div>
-        )}
 
         {/* Tabs */}
         <div className="tabs">
@@ -256,16 +260,12 @@ function Profile() {
                   </button>
                 ) : (
                   <button
-                    className={`profile-action-btn submit ${isSuccess ? 'success' : ''}`}
+                    className={`profile-action-btn submit`}
                     onClick={handleSave}
-                    disabled={isSaving || isSuccess}
+                    disabled={isSaving}
                   >
                     {isSaving ? (
                       <div className="loading-spinner-small"></div>
-                    ) : isSuccess ? (
-                      <>
-                        <FaCheck /> Submitted Successfully
-                      </>
                     ) : (
                       <>
                         Submit
@@ -377,7 +377,7 @@ function Profile() {
                             title="Copy License Key"
                             onClick={() => {
                               navigator.clipboard.writeText(profileData.licenseKey);
-                              alert("License key copied!");
+                              showModal("Copied", "License key copied to clipboard!", "success");
                             }}
                           />
                         )}
@@ -497,24 +497,20 @@ function Profile() {
 
                   <button
                     onClick={handleSaveKYC}
-                    disabled={isSaving || kycSuccess}
-                    className={`kyc-btn-submit ${kycSuccess ? 'success' : ''}`}
+                    disabled={isSaving}
+                    className={`kyc-btn-submit`}
                     style={{
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
                       gap: '0.5rem',
-                      opacity: (isSaving || kycSuccess) ? 0.8 : 1,
-                      cursor: (isSaving || kycSuccess) ? 'default' : 'pointer'
+                      opacity: (isSaving) ? 0.8 : 1,
+                      cursor: (isSaving) ? 'default' : 'pointer'
                     }}
                   >
                     {isSaving ? (
                       <>
                         <FaSpinner className="icon-spin" /> Saving...
-                      </>
-                    ) : kycSuccess ? (
-                      <>
-                        <FaCheck /> Details Submitted
                       </>
                     ) : (
                       <>
@@ -529,6 +525,16 @@ function Profile() {
           )}
         </div>
       </div>
+      <CustomModal
+        isOpen={modalState.isOpen}
+        onClose={closeModal}
+        title={modalState.title}
+        message={modalState.message}
+        type={modalState.type}
+        onConfirm={modalState.onConfirm}
+        confirmText={modalState.confirmText}
+        cancelText={modalState.cancelText}
+      />
     </div>
   );
 }

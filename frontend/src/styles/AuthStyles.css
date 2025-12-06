@@ -1,0 +1,406 @@
+/* Global Reset & Container */
+.orvion-auth-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    overflow: hidden;
+    background: #f0f2f5;
+    /* Fallback */
+}
+
+/* Left Side - Visual/Background */
+.orvion-auth-visual {
+    flex: 766;
+    /* Exact proportion from Figma (766px) */
+    position: relative;
+    height: 100%;
+    background-color: #A0A0A0;
+    /* Gray placeholder from design */
+    overflow: hidden;
+}
+
+.orvion-auth-image-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover !important;
+    /* Force cover to prevent stretching */
+    object-position: center;
+    /* Optional: grayscale or overlay to match "gray" look if using image */
+    filter: grayscale(20%) contrast(0.9);
+}
+
+.orvion-auth-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.1);
+    /* Slight overlay */
+}
+
+/* Right Side - Form Container */
+.orvion-auth-card {
+    flex: 720;
+    /* Exact proportion from Figma (720px) */
+    background: #ffffff;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 3rem;
+    position: relative;
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.05);
+
+    /* The rounded corner effect on the left side */
+    border-top-left-radius: 60px;
+    /* Exact radius from Figma */
+    border-bottom-left-radius: 60px;
+    /* Exact radius from Figma */
+    margin-left: -65px;
+    /* Increased overlap to prevent white gaps */
+    /* Overlap slightly */
+    z-index: 10;
+}
+
+/* Fixed Back to Landing Link */
+.orvion-back-link {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    z-index: 20;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    backdrop-filter: blur(4px);
+    transition: all 0.2s ease;
+}
+
+.orvion-back-link:hover {
+    background: rgba(0, 0, 0, 0.4);
+    transform: translateX(-2px);
+}
+
+/* Form Wrapper (Inner Content) */
+.orvion-form-wrapper {
+    width: 100%;
+    max-width: 350px;
+    /* Reduced width to prevent stretched inputs */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Logo */
+.orvion-logo-container {
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    /* Left aligned */
+    width: 100%;
+    /* Ensure it spans width to align left */
+    gap: 0.5rem;
+}
+
+.orvion-header-logo {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+}
+
+/* Header Text */
+.orvion-auth-header {
+    text-align: left;
+    /* Left aligned */
+    margin-bottom: 2rem;
+    width: 100%;
+}
+
+.orvion-auth-title {
+    font-size: 1.75rem;
+    color: #1a1a1a;
+    margin: 0 0 0.5rem 0;
+    font-weight: 700;
+    font-family: 'Outfit', sans-serif;
+}
+
+.orvion-auth-subtitle {
+    color: #666;
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+/* --- Google Button (Coming Soon) --- */
+.orvion-google-btn-container {
+    width: 100%;
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.orvion-google-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0.9rem;
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 50px;
+    color: #333;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    /* Blurred State */
+    filter: blur(1px);
+    opacity: 0.7;
+    pointer-events: auto;
+    /* Enable hover */
+}
+
+.orvion-google-btn:hover {
+    /* On Hover */
+    filter: blur(0);
+    opacity: 1;
+    background: #f8f9fa;
+    border-color: #d0d0d0;
+}
+
+.orvion-google-btn:hover .google-btn-text {
+    display: none;
+}
+
+.orvion-google-btn::after {
+    content: "Coming Soon";
+    display: none;
+    color: #666;
+    font-weight: 700;
+}
+
+.orvion-google-btn:hover::after {
+    display: block;
+}
+
+/* Divider */
+.orvion-divider {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #999;
+    font-size: 0.85rem;
+}
+
+.orvion-divider::before,
+.orvion-divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.orvion-divider:not(:empty)::before {
+    margin-right: .5em;
+}
+
+.orvion-divider:not(:empty)::after {
+    margin-left: .5em;
+}
+
+
+/* Form Elements */
+.orvion-auth-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.orvion-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.orvion-form-group label {
+    font-size: 0.9rem;
+    color: #666;
+    font-weight: 500;
+    margin-left: 2px;
+}
+
+.orvion-auth-form input {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+    background: #ffffff;
+    color: #333;
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.orvion-auth-form input:focus {
+    border-color: #6C63FF;
+    box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.1);
+}
+
+.orvion-auth-form input::placeholder {
+    color: #aaa;
+}
+
+/* Password Field */
+.orvion-password-field {
+    position: relative;
+}
+
+.orvion-password-toggle {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #999;
+    padding: 0;
+    display: flex;
+}
+
+.orvion-password-toggle:hover {
+    color: #666;
+}
+
+/* Primary Button */
+.orvion-auth-btn {
+    width: 100%;
+    padding: 1rem;
+    background: #6C63FF;
+    /* Purple from design */
+    color: #ffffff;
+    border: none;
+    border-radius: 50px;
+    /* Pill shape */
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 1rem;
+    box-shadow: 0 4px 15px rgba(108, 99, 255, 0.3);
+}
+
+.orvion-auth-btn:hover:not(:disabled) {
+    background: #5a52d5;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(108, 99, 255, 0.4);
+}
+
+.orvion-auth-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.orvion-auth-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Footer Links */
+.orvion-auth-footer {
+    margin-top: 1.5rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.orvion-auth-footer a {
+    color: #6C63FF;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.orvion-auth-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Role Toggle */
+.orvion-role-selection {
+    margin-bottom: 1rem;
+}
+
+.orvion-role-toggle {
+    display: flex;
+    background: #f5f5f5;
+    border-radius: 8px;
+    padding: 4px;
+    position: relative;
+    cursor: pointer;
+    border: 1px solid #e0e0e0;
+}
+
+.orvion-role-option {
+    flex: 1;
+    text-align: center;
+    padding: 8px 0;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #666;
+    z-index: 2;
+    transition: color 0.3s ease;
+}
+
+.orvion-role-option.active {
+    color: #6C63FF;
+    font-weight: 600;
+}
+
+.orvion-role-slider {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    bottom: 4px;
+    width: calc(50% - 4px);
+    background: #ffffff;
+    border-radius: 6px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+    z-index: 1;
+}
+
+.orvion-role-toggle.client-active .orvion-role-slider {
+    transform: translateX(100%);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .orvion-auth-card {
+        flex: 1;
+        width: 100%;
+        border-radius: 0;
+        margin-left: 0;
+        padding: 2rem;
+    }
+
+    .orvion-auth-visual {
+        display: none;
+        /* Hide image on mobile/tablet to focus on form */
+    }
+
+    .orvion-back-link {
+        color: #333;
+        /* Dark text on mobile since white bg */
+    }
+}
