@@ -20,12 +20,15 @@ export default function ProtectedRoute({ children, allowedRoles }) {
     );
   }
 
+  // If not logged in, redirect to login
   if (!user) {
     return <Navigate to="/login" replace />;
   }
 
+  // If roles are specified, check if user has required role
   if (allowedRoles && !allowedRoles.includes(user.role)) {
-    return <Navigate to="/login" replace />;
+    // Redirect to unauthorized page or dashboard
+    return <Navigate to="/dashboard" replace />;
   }
 
   return children;

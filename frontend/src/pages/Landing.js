@@ -56,8 +56,6 @@ function Landing() {
     { name: "Meera Iyer", role: "Quality Analyst", text: "Great community and even better opportunities. Loving my journey here.", rating: 5 },
   ];
 
-
-
   // NAV ACTIVE STATE
   useEffect(() => {
     const sections = Array.from(document.querySelectorAll("section[data-section]"));
@@ -155,7 +153,9 @@ function Landing() {
 
           <div className="landing-nav-cta">
             <Link to="/login" className="landing-link-signin">Sign in</Link>
-            <Link to="/signup" className="landing-btn-gradient">Get started</Link>
+            <Link to="/signup">
+              <button className="landing-btn-gradient">Get started</button>
+            </Link>
 
             <button className="landing-burger" onClick={() => setNavOpen((s) => !s)}>
               <span></span><span></span><span></span>
@@ -188,7 +188,9 @@ function Landing() {
             <p className="landing-hero-sub">Join Orvion and experience the future of freelancing — fast, direct, and effortless.</p>
 
             <div className="landing-hero-actions">
-              <a href="/signup" className="landing-btn-gradient">Get Started — It's Free</a>
+              <Link to="/signup">
+                <button className="landing-btn-gradient">Get Started</button>
+              </Link>
             </div>
 
             <ul className="landing-hero-feats">
@@ -272,13 +274,17 @@ function Landing() {
                     <div>{proj.days} days</div>
                   </div>
 
-                  <Link to="/login" className="landing-btn-card">Grab Project</Link>
+                  <Link to="/signup">
+                    <button className="landing-btn-card">Grab Project</button>
+                  </Link>
                 </div>
               ))}
             </div>
 
             <div className="landing-more-projects reveal">
-              <Link to="/login" className="landing-btn-more">View all projects</Link>
+              <Link to="/signup">
+                <button className="landing-btn-more">View all projects</button>
+              </Link>
             </div>
           </div>
         </section>
